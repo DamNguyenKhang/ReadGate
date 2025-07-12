@@ -1,7 +1,12 @@
-﻿namespace Service
+﻿using DataAccess;
+using Repository;
+
+namespace Service
 {
-    public class Class1
+    public class UserService
     {
+        private readonly IUserRepository _userRepository;
+        public UserService (IUserRe)
 
     }
 }
