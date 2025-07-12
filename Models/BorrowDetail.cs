@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace DataAccess;
+
+public partial class BorrowDetail
+{
+    public int ReceiptId { get; set; }
+
+    public int BookId { get; set; }
+
+    public int Quantity { get; set; }
+
+    public DateOnly? ReturnDate { get; set; }
+
+    public virtual Book Book { get; set; } = null!;
+
+    public virtual ICollection<Fine> Fines { get; set; } = new List<Fine>();
+
+    public virtual BorrowReceipt Receipt { get; set; } = null!;
+}
