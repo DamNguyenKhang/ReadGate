@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Repository
 {
-    internal class BookRepository
+    public class BookRepository
     {
     }
 }

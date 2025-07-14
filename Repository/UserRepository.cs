@@ -2,28 +2,25 @@
 
 namespace Repository
 {
-    public class UserRepository
+    public class UserRepository : GenericRepository<User>, IUserRepository
     {
         private readonly LibraryDbContext _context;
-        public UserRepository(LibraryDbContext context)
+        public UserRepository(LibraryDbContext context) : base(context) 
         {
             _context = context;
         }
 
-        public List<User> GetAllUser() => _context.Users.ToList();
+        public List<User> FindAll() => FindAll();
 
-        public User GetUserById(int userId) => _context.Users.Find(userId);
-        public User CreateUser(User user)
-        {
-            _context.Users.Add(user);
-            _context.SaveChanges();
-            return user;
-        }
+        public User FindById(int userId) => FindById(userId);
 
-        public User UpdateUser(int userId, User user)
-        {
-            User exisingUser = _context.Users.Find(userId);
-            _context.Users.Update(user);
-        }
+        public bool Add(User user) => Add(user);
+        
+        public bool Update(User user) => Update(user);
+
+        public bool Delete(int userId) => Delete(userId);
+
+        public User FindByEmail(string email) => FindByAttribute("Email", email).FirstOrDefault();
+
     }
 }

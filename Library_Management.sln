@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.13.35931.197 d17.13
+VisualStudioVersion = 17.13.35931.197
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "View", "Library_Management\View.csproj", "{4347B2C4-8714-4AB7-A32E-58457E38E2BD}"
 EndProject
@@ -14,6 +14,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Models", "Models\Models.csproj", "{D0D2AB67-B3C2-4E35-8D0F-C645273FEF69}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccess", "DataAccess\DataAccess.csproj", "{4EB0561B-F191-4AB5-96EE-F1F1ED2CB559}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Utils", "Utils\Utils.csproj", "{A5C8452B-3774-4E4A-BAF7-3F03C7B58394}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,6 +47,10 @@ Global
 		{4EB0561B-F191-4AB5-96EE-F1F1ED2CB559}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4EB0561B-F191-4AB5-96EE-F1F1ED2CB559}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4EB0561B-F191-4AB5-96EE-F1F1ED2CB559}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A5C8452B-3774-4E4A-BAF7-3F03C7B58394}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A5C8452B-3774-4E4A-BAF7-3F03C7B58394}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A5C8452B-3774-4E4A-BAF7-3F03C7B58394}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A5C8452B-3774-4E4A-BAF7-3F03C7B58394}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
