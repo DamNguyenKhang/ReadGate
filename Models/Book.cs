@@ -17,6 +17,8 @@ public partial class Book
 
     public int? CategoryId { get; set; }
 
+    public string? ImageUrl { get; set; }
+
     public virtual ICollection<BorrowDetail> BorrowDetails { get; set; } = new List<BorrowDetail>();
 
     public virtual BookCategory? Category { get; set; }

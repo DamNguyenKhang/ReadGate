@@ -1,16 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using DataAccess;
+using Microsoft.Extensions.DependencyInjection;
+using Service;
+using Utils;
+using Validate = Utils.Validate;
 
 namespace View
 {
@@ -19,14 +13,66 @@ namespace View
     /// </summary>
     public partial class Register : Window
     {
-        public Register()
+        private readonly UserService _userService;
+        private readonly IServiceProvider _serviceProvider;
+        public Register(UserService userService, IServiceProvider serviceProvider)
         {
+            _userService = userService;
+            _serviceProvider = serviceProvider;
             InitializeComponent();
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
+            try
+            {
+                string email = Validate.ValidateEmail(txtEmail.Text.Trim());
+                string passwordHash = PasswordEncoder.HashPassword(PasswordBox.Password);
+                string fullName = Validate.NormalizeName(txtFullName.Text.Trim());
 
+                // Kiểm tra dữ liệu đầu vào
+                if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(passwordHash) || string.IsNullOrWhiteSpace(fullName))
+                {
+                    MessageBox.Show("Please fill in all required fields.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                // Tạo đối tượng user
+                User user = new User
+                {
+                    Email = email,
+                    PasswordHash = passwordHash,
+                    FullName = fullName
+                };
+
+                // Thêm user qua service
+                bool isSuccess = _userService.AddUser(user);
+
+                if (isSuccess)
+                {
+                    MessageBox.Show("Registered successfully.", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                    var login = _serviceProvider.GetRequiredService<Login>();
+                    login.Show();
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Registration failed. Please try again.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                // Bắt và hiển thị lỗi
+                MessageBox.Show($"Unexpected error: {ex.Message}", "Exception", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
+
+        private void Hyperlink_Login_Click(object sender, EventArgs e)
+        {
+            var login = _serviceProvider.GetRequiredService<Login>();
+            login.Show();
+            this.Close();
+        }
+
     }
 }

@@ -10,17 +10,17 @@ namespace Repository
             _context = context;
         }
 
-        public List<User> FindAll() => FindAll();
+        public List<User> FindAll() => base.FindAll();
 
-        public User FindById(int userId) => FindById(userId);
+        public User FindById(int userId) => base.FindById(userId);
 
-        public bool Add(User user) => Add(user);
+        public bool Add(User user) => base.Add(user);
         
-        public bool Update(User user) => Update(user);
+        public bool Update(User user) => base.Update(user);
 
-        public bool Delete(int userId) => Delete(userId);
+        public bool Delete(int userId) => base.Delete(userId);
 
-        public User FindByEmail(string email) => FindByAttribute("Email", email).FirstOrDefault();
+        public User FindByEmail(string email) => _context.Users.FirstOrDefault(u => u.Email == email);
 
     }
 }

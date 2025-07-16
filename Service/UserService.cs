@@ -15,11 +15,19 @@ namespace Service
 
         public User GetUserById(int id) => _userRepository.FindById(id);
 
-        public User AddUser(User user)
+        public bool AddUser(User user)
         {
-            _userRepository.Add(user);
-            return user;
+            // Kiểm tra email đã tồn tại chưa
+            bool isEmailExisted = _userRepository.FindByEmail(user.Email) != null;
+
+            if (isEmailExisted)
+            {
+                throw new Exception("Email already exists");
+            }
+
+            return _userRepository.Add(user);
         }
+
         public void DeleteUser(int id) => _userRepository.Delete(id);
 
     }

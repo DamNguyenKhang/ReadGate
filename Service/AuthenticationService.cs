@@ -20,6 +20,9 @@ namespace Service
         public User Login(string email, string password)
         {
             User user = _userRepository.FindByEmail(email);
+
+            if (user == null) return null;
+
             bool authenticate = PasswordEncoder.VerifyPassword(password, user.PasswordHash);
             if (authenticate)
             {

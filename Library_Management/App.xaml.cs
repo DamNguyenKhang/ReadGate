@@ -1,6 +1,14 @@
 ﻿using System.Configuration;
 using System.Data;
 using System.Windows;
+using System.Windows.Xps.Serialization;
+using DataAccess;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Repository;
+using Service;
+using View;
+
 
 namespace Library_Management
 {
@@ -9,6 +17,23 @@ namespace Library_Management
     /// </summary>
     public partial class App : Application
     {
-    }
+        private IServiceProvider _serviceProvider;
+        public App()
+        {
+            var service = new ServiceCollection();
+            service.AddDbContext<LibraryDbContext>(option => 
+            option.UseSqlServer("Data Source=DELLG15;Initial Catalog=LibraryManagement;Integrated Security=True;TrustServerCertificate=True"));
 
+            service.AddScoped<IUserRepository, UserRepository>();
+            service.AddScoped<AuthenticationService>();
+            service.AddScoped<UserService>();
+            service.AddTransient<Login>();
+            service.AddTransient<Register>();
+
+            _serviceProvider = service.BuildServiceProvider();
+            var login = _serviceProvider.GetRequiredService<Login>();
+            login.Show();
+        }
+    }
+    
 }

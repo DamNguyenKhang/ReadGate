@@ -23,13 +23,11 @@ public partial class LibraryDbContext : DbContext
 
     public virtual DbSet<BorrowReceipt> BorrowReceipts { get; set; }
 
-    public virtual DbSet<Fine> Fines { get; set; }
-
     public virtual DbSet<User> Users { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Data Source=DELLG15;Initial Catalog=LibraryManagement;Integrated Security=True;TrustServerCertificate=True");
+        => optionsBuilder.UseSqlServer("Server=DELLG15;Database=LibraryManagement;User Id=sa;Password=1234;TrustServerCertificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -38,6 +36,9 @@ public partial class LibraryDbContext : DbContext
             entity.HasKey(e => e.BookId).HasName("PK__Books__3DE0C2078B204838");
 
             entity.Property(e => e.Author).HasMaxLength(255);
+            entity.Property(e => e.ImageUrl)
+                .HasMaxLength(500)
+                .HasColumnName("ImageURL");
             entity.Property(e => e.Title).HasMaxLength(255);
 
             entity.HasOne(d => d.Category).WithMany(p => p.Books)
@@ -54,38 +55,34 @@ public partial class LibraryDbContext : DbContext
 
         modelBuilder.Entity<BorrowDetail>(entity =>
         {
-            entity.HasKey(e => new { e.ReceiptId, e.BookId }).HasName("PK__BorrowDe__AFD6C8003E82936A");
+            entity.HasKey(e => new { e.ReceiptId, e.BookId }).HasName("PK__BorrowDe__AFD6C800C23A14A7");
+
+            entity.Property(e => e.FineAmount)
+                .HasDefaultValue(0m)
+                .HasColumnType("money");
+            entity.Property(e => e.IsPaid).HasDefaultValue(false);
+            entity.Property(e => e.Status)
+                .HasMaxLength(20)
+                .HasDefaultValue("Borrowed");
 
             entity.HasOne(d => d.Book).WithMany(p => p.BorrowDetails)
                 .HasForeignKey(d => d.BookId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__BorrowDet__BookI__4316F928");
+                .HasConstraintName("FK__BorrowDet__BookI__5070F446");
 
             entity.HasOne(d => d.Receipt).WithMany(p => p.BorrowDetails)
                 .HasForeignKey(d => d.ReceiptId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__BorrowDet__Recei__4222D4EF");
+                .HasConstraintName("FK__BorrowDet__Recei__4F7CD00D");
         });
 
         modelBuilder.Entity<BorrowReceipt>(entity =>
         {
-            entity.HasKey(e => e.ReceiptId).HasName("PK__BorrowRe__CC08C420D8695CBF");
+            entity.HasKey(e => e.ReceiptId).HasName("PK__BorrowRe__CC08C42026137873");
 
             entity.HasOne(d => d.User).WithMany(p => p.BorrowReceipts)
                 .HasForeignKey(d => d.UserId)
-                .HasConstraintName("FK__BorrowRec__UserI__3F466844");
-        });
-
-        modelBuilder.Entity<Fine>(entity =>
-        {
-            entity.HasKey(e => e.FineId).HasName("PK__Fines__9D4A9B2CA8A458E9");
-
-            entity.Property(e => e.Amount).HasColumnType("money");
-            entity.Property(e => e.IsPaid).HasDefaultValue(false);
-
-            entity.HasOne(d => d.BorrowDetail).WithMany(p => p.Fines)
-                .HasForeignKey(d => new { d.ReceiptId, d.BookId })
-                .HasConstraintName("FK__Fines__46E78A0C");
+                .HasConstraintName("FK__BorrowRec__UserI__49C3F6B7");
         });
 
         modelBuilder.Entity<User>(entity =>

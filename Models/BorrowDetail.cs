@@ -13,9 +13,13 @@ public partial class BorrowDetail
 
     public DateOnly? ReturnDate { get; set; }
 
-    public virtual Book Book { get; set; } = null!;
+    public decimal? FineAmount { get; set; }
 
-    public virtual ICollection<Fine> Fines { get; set; } = new List<Fine>();
+    public bool? IsPaid { get; set; }
+
+    public string? Status { get; set; }
+
+    public virtual Book Book { get; set; } = null!;
 
     public virtual BorrowReceipt Receipt { get; set; } = null!;
 }

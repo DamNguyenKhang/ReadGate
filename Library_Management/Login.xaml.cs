@@ -1,17 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using ViewModel;
+using Microsoft.Extensions.DependencyInjection;
+using Service;
+using Utils;
 
 namespace View
 {
@@ -20,20 +11,50 @@ namespace View
     /// </summary>
     public partial class Login : Window
     {
-        public Login()
+        private readonly AuthenticationService _authenticationService;
+        private readonly IServiceProvider _serviceProvider;
+        public Login(AuthenticationService authenticationService, IServiceProvider serviceProvider)
         {
+            _authenticationService = authenticationService;
+            _serviceProvider = serviceProvider;
             InitializeComponent();
         }
 
-
-        private void PasswordChanged(object sender, EventArgs e)
+        private void Button_Click(object sender, RoutedEventArgs e)
         {
-            if(DataContext is LoginViewModel vm)
+            try
             {
-                vm.Password = ((PasswordBox)sender).Password;
+                string email = Validate.ValidateEmail(txtEmail.Text.Trim());
+                string password = PasswordBox.Password;
+
+                if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+                {
+                    MessageBox.Show("Email and Password can not be empty", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                var user = _authenticationService.Login(email, password);
+                if (user == null)
+                {
+                    MessageBox.Show("Invalid email or password", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                else
+                {
+                    MessageBox.Show("Login successfully", "success", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Unexpected error: {ex.Message}", "Exception", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
-        
+        private void Hyperlink_Register_Click(object sender, RoutedEventArgs e)
+        {
+            var register = _serviceProvider.GetRequiredService<Register>();
+            register.Show();
+            this.Close();
+        }
     }
 }

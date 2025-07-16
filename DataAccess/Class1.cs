@@ -1,4 +1,4 @@
-﻿namespace ViewModel
+﻿namespace DataAccess
 {
     public class Class1
     {
