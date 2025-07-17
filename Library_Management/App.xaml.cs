@@ -8,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Repository;
 using Service;
 using View;
+using View.UserControls;
 
 
 namespace Library_Management
@@ -34,6 +35,7 @@ namespace Library_Management
             service.AddTransient<Login>();
             service.AddTransient<Register>();
             service.AddTransient<AdminWindow>();
+            service.AddTransient<BookManagementControl>();
             service.AddTransient<CustomerWindow>();
 
             _serviceProvider = service.BuildServiceProvider();
