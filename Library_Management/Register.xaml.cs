@@ -27,22 +27,32 @@ namespace View
             try
             {
                 string email = Validate.ValidateEmail(txtEmail.Text.Trim());
-                string passwordHash = PasswordEncoder.HashPassword(PasswordBox.Password);
+                string password = PasswordBox.Password;
+                string rePassword = RePasswordBox.Password;
                 string fullName = Validate.NormalizeName(txtFullName.Text.Trim());
+                string role = txtRole.Text.Trim();
 
                 // Kiểm tra dữ liệu đầu vào
-                if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(passwordHash) || string.IsNullOrWhiteSpace(fullName))
+                if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password) || string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(rePassword))
                 {
                     MessageBox.Show("Please fill in all required fields.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
+                if (!password.Equals(rePassword))
+                {
+                    MessageBox.Show("Re-password does not match entered password", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                string passwordHash = PasswordEncoder.HashPassword(password);
                 // Tạo đối tượng user
                 User user = new User
                 {
                     Email = email,
                     PasswordHash = passwordHash,
-                    FullName = fullName
+                    FullName = fullName,
+                    Role = role
                 };
 
                 // Thêm user qua service

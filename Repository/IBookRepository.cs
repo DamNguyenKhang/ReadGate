@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using DataAccess;
@@ -10,5 +11,6 @@ namespace Repository
     public interface IBookRepository
     {
         public List<Book> FindAll();
+        public List<Book> FindAll(Expression<Func<Book, bool>> predicate);
     }
 }

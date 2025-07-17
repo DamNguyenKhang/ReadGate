@@ -5,8 +5,573 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:View"
         mc:Ignorable="d"
-        Title="AdminWindow" Height="450" Width="800">
+        Title="Library Management - Admin" 
+        Height="700" 
+        Width="1388"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="#F5F5F5">
+
+    <Window.Resources>
+        <!-- Modern Button Style -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="MinWidth" Value="100"/>
+            <Setter Property="Background" Value="#4A90E2"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="#357ABD"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="#2E6DA4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Small Action Button Style -->
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="MinWidth" Value="28"/>
+            <Setter Property="Background" Value="#4A90E2"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="3">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="#357ABD"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="#2E6DA4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Delete Action Button Style -->
+        <Style x:Key="DeleteActionButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
+            <Setter Property="Background" Value="#E74C3C"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="true">
+                    <Setter Property="Background" Value="#C0392B"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- View Action Button Style -->
+        <Style x:Key="ViewActionButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
+            <Setter Property="Background" Value="#9B59B6"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="true">
+                    <Setter Property="Background" Value="#8E44AD"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Delete Button Style -->
+        <Style x:Key="DeleteButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Background" Value="#E74C3C"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="true">
+                    <Setter Property="Background" Value="#C0392B"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Success Button Style -->
+        <Style x:Key="SuccessButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Background" Value="#27AE60"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="true">
+                    <Setter Property="Background" Value="#219A52"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Modern TextBox Style -->
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Padding" Value="3"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="4">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                        Focusable="false" 
+                                        HorizontalScrollBarVisibility="Hidden" 
+                                        VerticalScrollBarVisibility="Hidden"
+                                        Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="#4A90E2"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="true">
+                                <Setter Property="BorderBrush" TargetName="border" Value="#4A90E2"/>
+                                <Setter Property="BorderThickness" TargetName="border" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern ComboBox Style -->
+        <Style x:Key="ModernComboBox" TargetType="ComboBox">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+
+        <!-- Card Style -->
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect ShadowDepth="1" 
+                                    Direction="270" 
+                                    Color="#CCCCCC" 
+                                    Opacity="0.3" 
+                                    BlurRadius="8"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- DataGrid Style -->
+        <Style x:Key="ModernDataGrid" TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#F0F0F0"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F9F9F9"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="CanUserDeleteRows" Value="False"/>
+            <Setter Property="CanUserReorderColumns" Value="False"/>
+            <Setter Property="CanUserResizeRows" Value="False"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionUnit" Value="FullRow"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+    </Window.Resources>
+
     <Grid>
-        
+        <!-- Header -->
+        <Border Background="#2C3E50" 
+                Height="60" 
+                VerticalAlignment="Top">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" 
+                           Orientation="Horizontal" 
+                           VerticalAlignment="Center" 
+                           Margin="20,0">
+                    <TextBlock Text="📚" 
+                              FontSize="24" 
+                              Margin="0,0,10,0"/>
+                    <TextBlock Text="Library Management System" 
+                              FontSize="20" 
+                              FontWeight="Bold" 
+                              Foreground="White" 
+                              VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" 
+                           Orientation="Horizontal" 
+                           VerticalAlignment="Center" 
+                           Margin="0,0,20,0">
+                    <TextBlock Text="Hello, Admin" 
+                              Foreground="White" 
+                              FontSize="14" 
+                              VerticalAlignment="Center" 
+                              Margin="0,0,15,0"/>
+                    <Button Content="Logout" 
+                            Style="{StaticResource DeleteButton}" 
+                            Width="80" 
+                            Height="30"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Margin="0,60,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar -->
+            <Border Grid.Column="0" 
+                    Background="#34495E" 
+                    Padding="0,20">
+                <StackPanel>
+                    <Button Content="📖 Manage Books" 
+                            Style="{StaticResource ModernButton}" 
+                            Background="#4A90E2" 
+                            Margin="10,5" 
+                            Height="40" 
+                            HorizontalAlignment="Stretch" 
+                            />
+
+                    <Button Content="👥 Manage Users" 
+                            Style="{StaticResource ModernButton}" 
+                            Background="#95A5A6" 
+                            Margin="10,5" 
+                            Height="40" 
+                            HorizontalAlignment="Stretch" 
+                            />
+
+                    <Button Content="📋 Manage Borrowing" 
+                            Style="{StaticResource ModernButton}" 
+                            Background="#95A5A6" 
+                            Margin="10,5" 
+                            Height="40" 
+                            HorizontalAlignment="Stretch" 
+                            />
+
+                    <Button Content="📊 Reports and Statistics" 
+                            Style="{StaticResource ModernButton}" 
+                            Background="#95A5A6" 
+                            Margin="10,5" 
+                            Height="40" 
+                            HorizontalAlignment="Stretch" 
+                            />
+                </StackPanel>
+            </Border>
+
+            <!-- Content Area -->
+            <ScrollViewer Grid.Column="1" 
+                         VerticalScrollBarVisibility="Auto" 
+                         HorizontalScrollBarVisibility="Auto">
+                <Grid x:Name="ContentArea">
+
+                    <!-- Book Management Section -->
+                    <Grid x:Name="BookManagementSection" Visibility="Visible">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Title and Add Book Button -->
+                        <Grid Grid.Row="0" Margin="20,20,20,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Column="0"
+                                      Text="Book Management" 
+                                      FontSize="24" 
+                                      FontWeight="Bold" 
+                                      Foreground="#2C3E50"
+                                      VerticalAlignment="Center"/>
+
+                            <Button Grid.Column="1"
+                                    Content="➕ Add New Book" 
+                                    Style="{StaticResource SuccessButton}"
+                                    Height="40"
+                                    MinWidth="150"
+                                    />
+                        </Grid>
+
+                        <!-- Search and Filter Section -->
+                        <Border Grid.Row="1" Style="{StaticResource Card}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" 
+                                          Text="Search And Filter" 
+                                          FontSize="16" 
+                                          FontWeight="SemiBold" 
+                                          Margin="0,0,0,15" 
+                                          Foreground="#2C3E50"/>
+
+                                <!-- Search Bar -->
+                                <Grid Grid.Row="1" Margin="0,0,0,15">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBox Grid.Column="0" 
+                                            x:Name="txtSearch" 
+                                            Style="{StaticResource ModernTextBox}" 
+                                            Margin="0,0,10,0"
+                                            Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                            Tag="Search by title, author, or ID..."/>
+
+                                    <Button Grid.Column="1" 
+                                            Content="🔍 Search" 
+                                            Style="{StaticResource ModernButton}" 
+                                            
+                                            Margin="0,0,10,0" Click="Search_Click"/>
+
+                                    <Button Grid.Column="2" 
+                                            Content="🔄 Reset" 
+                                            Style="{StaticResource ModernButton}" 
+                                            Background="#95A5A6"
+                                            Click="ResetFilter_Click"/>
+                                </Grid>
+
+                                <!-- Filter Options -->
+                                <Grid Grid.Row="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                        <TextBlock Text="Category:" FontWeight="Medium" Margin="0,0,0,5"/>
+                                        <ComboBox x:Name="cmbFilterCategory" 
+                                                 Style="{StaticResource ModernComboBox}"
+                                                 ItemsSource="{Binding Categories}"
+                                                 SelectedValuePath="CategoryId"
+                                                 SelectedValue="{Binding SelectedCategoryId}"
+                                                 >
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding CategoryName}"/>
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1" Margin="5,0,5,0">
+                                        <TextBlock Text="Publisher:" FontWeight="Medium" Margin="0,0,0,5"/>
+                                        <ComboBox x:Name="cmbFilterPublisher" 
+                                                 Style="{StaticResource ModernComboBox}"
+                                                 ItemsSource="{Binding Publishers}"
+                                                 SelectedValuePath="PublisherId"
+                                                 SelectedValue="{Binding SelectedPublisherId}"
+                                                 >
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding PublisherName}"/>
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2" Margin="5,0,5,0">
+                                        <TextBlock Text="Year From:" FontWeight="Medium" Margin="0,0,0,5"/>
+                                        <TextBox x:Name="txtYearFrom" 
+                                                Style="{StaticResource ModernTextBox}"
+                                                Text="{Binding YearFrom, UpdateSourceTrigger=PropertyChanged}"
+                                                Tag="e.g. 2000"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="3" Margin="10,0,0,0">
+                                        <TextBlock Text="Year To:" FontWeight="Medium" Margin="0,0,0,5"/>
+                                        <TextBox x:Name="txtYearTo" 
+                                                Style="{StaticResource ModernTextBox}"
+                                                Text="{Binding YearTo, UpdateSourceTrigger=PropertyChanged}"
+                                                Tag="e.g. 2023"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <!-- Books List -->
+                        <Border Grid.Row="2" Style="{StaticResource Card}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Books List Header -->
+                                <Grid Grid.Row="0" Margin="0,0,0,15">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0"
+                                              Text="Books List" 
+                                              FontSize="16" 
+                                              FontWeight="SemiBold" 
+                                              Foreground="#2C3E50"
+                                              VerticalAlignment="Center"/>
+
+                                    <TextBlock Grid.Column="1"
+                                              Text="{Binding TotalBooksCount, StringFormat='Total: {0} books'}"
+                                              FontSize="12" 
+                                              Foreground="#7F8C8D"
+                                              VerticalAlignment="Center"/>
+                                </Grid>
+
+                                <!-- DataGrid -->
+                                <DataGrid Grid.Row="1" 
+                                         x:Name="dgBooks" 
+                                         Style="{StaticResource ModernDataGrid}"
+                                         ItemsSource="{Binding Books}"
+                                         SelectedItem="{Binding SelectedBook}"
+                                         AutoGenerateColumns="False"
+                                         CanUserResizeColumns="True"
+                                         GridLinesVisibility="None"
+                                         HeadersVisibility="Column"
+                                         HorizontalScrollBarVisibility="Auto"
+                                         VerticalScrollBarVisibility="Auto">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="ID" 
+                                                          Binding="{Binding BookId}" 
+                                                          Width="50"/>
+                                        <DataGridTextColumn Header="Title" 
+                                                          Binding="{Binding Title}" 
+                                                          Width="*"
+                                                          MinWidth="200"/>
+                                        <DataGridTextColumn Header="Author" 
+                                                          Binding="{Binding Author}" 
+                                                          Width="150"/>
+                                        <DataGridTextColumn Header="Category" 
+                                                          Binding="{Binding Category.CategoryName}" 
+                                                          Width="100"/>
+                                        <DataGridTextColumn Header="Publisher" 
+                                                          Binding="{Binding Publisher.PublisherName}" 
+                                                          Width="120"/>
+                                        <DataGridTextColumn Header="Year" 
+                                                          Binding="{Binding PublishYear}" 
+                                                          Width="60"/>
+                                        <DataGridTextColumn Header="Quantity" 
+                                                          Binding="{Binding Quantity}" 
+                                                          Width="70"/>
+                                        <DataGridTemplateColumn Header="Status" Width="80">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Border CornerRadius="10" 
+                                                            Padding="6,2">
+                                                        <TextBlock Text="{Binding Status}" 
+                                                                  FontSize="10" 
+                                                                  FontWeight="Bold"
+                                                                  HorizontalAlignment="Center"/>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTemplateColumn Header="Actions" Width="110">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal" 
+                                                               HorizontalAlignment="Center"
+                                                               Margin="2">
+                                                        <Button Content="✏️" 
+                                                                Style="{StaticResource ActionButton}"
+                                                                Margin="1"
+                                                                Width="25"
+                                                                Height="25"
+                                                                CommandParameter="{Binding}"/>
+                                                        <Button Content="🗑️" 
+                                                                Style="{StaticResource DeleteActionButton}"
+                                                                Margin="1"
+                                                                Width="25"
+                                                                Height="25"
+                                                                CommandParameter="{Binding}"/>
+                                                        <Button Content="👁️" 
+                                                                Style="{StaticResource ViewActionButton}"
+                                                                Margin="1"
+                                                                Width="25"
+                                                                Height="25"
+                                                                CommandParameter="{Binding}"/>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+
+                                <!-- Pagination -->
+                                <Grid Grid.Row="2" Margin="0,15,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0"
+                                              Text="{Binding PaginationInfo}"
+                                              FontSize="12" 
+                                              Foreground="#7F8C8D"
+                                              VerticalAlignment="Center"/>
+
+                                    <StackPanel Grid.Column="1" 
+                                               Orientation="Horizontal">
+                                        <Button Content="◀ Previous" 
+                                                Style="{StaticResource ModernButton}" 
+                                                Background="#95A5A6"
+                                                IsEnabled="{Binding CanGoPreviousPage}"/>
+                                        <TextBlock Text="{Binding CurrentPageInfo}" 
+                                                  FontSize="12" 
+                                                  Foreground="#2C3E50"
+                                                  VerticalAlignment="Center"
+                                                  Margin="10,0"/>
+                                        <Button Content="Next ▶" 
+                                                Style="{StaticResource ModernButton}" 
+                                                Background="#95A5A6"
+                                                IsEnabled="{Binding CanGoNextPage}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
     </Grid>
 </Window>

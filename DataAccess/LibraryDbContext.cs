@@ -23,6 +23,8 @@ public partial class LibraryDbContext : DbContext
 
     public virtual DbSet<BorrowReceipt> BorrowReceipts { get; set; }
 
+    public virtual DbSet<Publisher> Publishers { get; set; }
+
     public virtual DbSet<User> Users { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
@@ -39,11 +41,16 @@ public partial class LibraryDbContext : DbContext
             entity.Property(e => e.ImageUrl)
                 .HasMaxLength(500)
                 .HasColumnName("ImageURL");
+            entity.Property(e => e.Status).HasMaxLength(50);
             entity.Property(e => e.Title).HasMaxLength(255);
 
             entity.HasOne(d => d.Category).WithMany(p => p.Books)
                 .HasForeignKey(d => d.CategoryId)
                 .HasConstraintName("FK__Books__CategoryI__398D8EEE");
+
+            entity.HasOne(d => d.Publisher).WithMany(p => p.Books)
+                .HasForeignKey(d => d.PublisherId)
+                .HasConstraintName("FK_Books_Publishers");
         });
 
         modelBuilder.Entity<BookCategory>(entity =>
@@ -83,6 +90,13 @@ public partial class LibraryDbContext : DbContext
             entity.HasOne(d => d.User).WithMany(p => p.BorrowReceipts)
                 .HasForeignKey(d => d.UserId)
                 .HasConstraintName("FK__BorrowRec__UserI__49C3F6B7");
+        });
+
+        modelBuilder.Entity<Publisher>(entity =>
+        {
+            entity.HasKey(e => e.PublisherId).HasName("PK__Publishe__4C657FAB2C85B4BF");
+
+            entity.Property(e => e.PublisherName).HasMaxLength(255);
         });
 
         modelBuilder.Entity<User>(entity =>

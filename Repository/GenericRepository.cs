@@ -8,6 +8,7 @@ using DataAccess;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using System.Linq.Dynamic.Core;
+using System.Linq.Expressions;
 
 
 namespace Repository
@@ -52,6 +53,12 @@ namespace Repository
         {
             return _dbSet.ToList();
         }
+
+        public List<T> FindAll(Expression<Func<T, bool>> predicate)
+        {
+            return _dbSet.Where(predicate).ToList(); // EF sẽ dịch sang SQL
+        }
+
 
         public T? FindById(int id)
         {

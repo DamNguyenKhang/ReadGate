@@ -1,9 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using DataAccess;
+using Microsoft.EntityFrameworkCore;
 
 namespace Repository
 {
@@ -15,7 +18,7 @@ namespace Repository
             _context = context;
         }
         public List<Book> FindAll() => base.FindAll();
-
-
+        public List<Book> FindAll(Expression<Func<Book, bool>> predicate) => base.FindAll(predicate);
+        
     }
 }

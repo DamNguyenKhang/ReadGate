@@ -12,16 +12,33 @@ namespace Service
     {
         private readonly IBookRepository _bookRepository;
         private readonly IBookCategoryRepository _bookCategoryRepository;
+        private readonly IPublisherRepository _publisherRepository;
 
-        public BookService(IBookRepository bookRepository, IBookCategoryRepository bookCategoryRepository)
+        public BookService(IBookRepository bookRepository, IBookCategoryRepository bookCategoryRepository, IPublisherRepository publisherRepository) 
         {
             _bookRepository = bookRepository;
             _bookCategoryRepository = bookCategoryRepository;
+            _publisherRepository = publisherRepository;
         }
 
         public List<Book> GetAllBook() => _bookRepository.FindAll();
 
+        public List<Book> GetAllBook(int? categoryId, int? publisherId, int? yearFrom, int? yearTo, string? searchText = null)
+        {
+            return _bookRepository.FindAll(b =>
+                (!categoryId.HasValue || b.CategoryId == categoryId) &&
+                (!publisherId.HasValue || b.PublisherId == publisherId) &&
+                (!yearFrom.HasValue || b.PublishYear >= yearFrom) &&
+                (!yearTo.HasValue || b.PublishYear <= yearTo) &&
+                (string.IsNullOrEmpty(searchText) || b.Title.ToLower().Contains(searchText.ToLower()))
+            );
+        }
 
+
+
+        public List<BookCategory> GetBookCategories() => _bookCategoryRepository.FindAll();
+
+        public List<Publisher> GetAllPublisher() => _publisherRepository.FindAll();
 
     }
 }

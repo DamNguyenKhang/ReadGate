@@ -19,7 +19,13 @@ public partial class Book
 
     public string? ImageUrl { get; set; }
 
+    public int? PublisherId { get; set; }
+
+    public string? Status { get; set; }
+
     public virtual ICollection<BorrowDetail> BorrowDetails { get; set; } = new List<BorrowDetail>();
 
     public virtual BookCategory? Category { get; set; }
+
+    public virtual Publisher? Publisher { get; set; }
 }

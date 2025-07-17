@@ -41,7 +41,17 @@ namespace View
                 }
                 else
                 {
-                    MessageBox.Show("Login successfully", "success", MessageBoxButton.OK, MessageBoxImage.Information);
+                    if (user.Role.ToLower().Equals("admin"))
+                    {
+                        var adminWindow = _serviceProvider.GetRequiredService<AdminWindow>();
+                        adminWindow.Show();
+                    }
+                    else
+                    {
+                        var customerWindow = _serviceProvider.GetRequiredService<CustomerWindow>();
+                        customerWindow.Show();
+                    }
+                    this.Close();
                 }
             }
             catch (Exception ex)
