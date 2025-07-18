@@ -17,6 +17,14 @@ namespace Repository
         {
             _context = context;
         }
+
+        public List<Book> FindAllWithDetails()
+        {
+            return _context.Books
+                .Include(b => b.Category)
+                .Include(b => b.Publisher)
+                .ToList();
+        }
         public List<Book> FindAll() => base.FindAll();
         public List<Book> FindAll(Expression<Func<Book, bool>> predicate) => base.FindAll(predicate);
         

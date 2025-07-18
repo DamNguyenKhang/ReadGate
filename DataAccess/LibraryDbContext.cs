@@ -29,13 +29,13 @@ public partial class LibraryDbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Server=DELLG15;Database=LibraryManagement;User Id=sa;Password=1234;TrustServerCertificate=True");
+        => optionsBuilder.UseSqlServer("Server=ADMIN\\NGUYENSQL;Database=LibraryManagement;User Id=sa;Password=123;TrustServerCertificate=True");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Book>(entity =>
         {
-            entity.HasKey(e => e.BookId).HasName("PK__Books__3DE0C2078B204838");
+            entity.HasKey(e => e.BookId).HasName("PK__Books__3DE0C2079BDC968C");
 
             entity.Property(e => e.Author).HasMaxLength(255);
             entity.Property(e => e.ImageUrl)
@@ -46,23 +46,23 @@ public partial class LibraryDbContext : DbContext
 
             entity.HasOne(d => d.Category).WithMany(p => p.Books)
                 .HasForeignKey(d => d.CategoryId)
-                .HasConstraintName("FK__Books__CategoryI__398D8EEE");
+                .HasConstraintName("FK__Books__CategoryI__286302EC");
 
             entity.HasOne(d => d.Publisher).WithMany(p => p.Books)
                 .HasForeignKey(d => d.PublisherId)
-                .HasConstraintName("FK_Books_Publishers");
+                .HasConstraintName("FK__Books__Publisher__29572725");
         });
 
         modelBuilder.Entity<BookCategory>(entity =>
         {
-            entity.HasKey(e => e.CategoryId).HasName("PK__BookCate__19093A0BD7DCD080");
+            entity.HasKey(e => e.CategoryId).HasName("PK__BookCate__19093A0BB81A0869");
 
             entity.Property(e => e.CategoryName).HasMaxLength(100);
         });
 
         modelBuilder.Entity<BorrowDetail>(entity =>
         {
-            entity.HasKey(e => new { e.ReceiptId, e.BookId }).HasName("PK__BorrowDe__AFD6C800C23A14A7");
+            entity.HasKey(e => new { e.ReceiptId, e.BookId }).HasName("PK__BorrowDe__AFD6C800FE70C911");
 
             entity.Property(e => e.FineAmount)
                 .HasDefaultValue(0m)
@@ -75,35 +75,35 @@ public partial class LibraryDbContext : DbContext
             entity.HasOne(d => d.Book).WithMany(p => p.BorrowDetails)
                 .HasForeignKey(d => d.BookId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__BorrowDet__BookI__5070F446");
+                .HasConstraintName("FK__BorrowDet__BookI__35BCFE0A");
 
             entity.HasOne(d => d.Receipt).WithMany(p => p.BorrowDetails)
                 .HasForeignKey(d => d.ReceiptId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__BorrowDet__Recei__4F7CD00D");
+                .HasConstraintName("FK__BorrowDet__Recei__34C8D9D1");
         });
 
         modelBuilder.Entity<BorrowReceipt>(entity =>
         {
-            entity.HasKey(e => e.ReceiptId).HasName("PK__BorrowRe__CC08C42026137873");
+            entity.HasKey(e => e.ReceiptId).HasName("PK__BorrowRe__CC08C420E0AE71B0");
 
             entity.HasOne(d => d.User).WithMany(p => p.BorrowReceipts)
                 .HasForeignKey(d => d.UserId)
-                .HasConstraintName("FK__BorrowRec__UserI__49C3F6B7");
+                .HasConstraintName("FK__BorrowRec__UserI__2F10007B");
         });
 
         modelBuilder.Entity<Publisher>(entity =>
         {
-            entity.HasKey(e => e.PublisherId).HasName("PK__Publishe__4C657FAB2C85B4BF");
+            entity.HasKey(e => e.PublisherId).HasName("PK__Publishe__4C657FABF0C0FDA5");
 
             entity.Property(e => e.PublisherName).HasMaxLength(255);
         });
 
         modelBuilder.Entity<User>(entity =>
         {
-            entity.HasKey(e => e.UserId).HasName("PK__Users__1788CC4C93BC929A");
+            entity.HasKey(e => e.UserId).HasName("PK__Users__1788CC4C738F3324");
 
-            entity.HasIndex(e => e.Email, "UQ__Users__A9D10534FAC5B343").IsUnique();
+            entity.HasIndex(e => e.Email, "UQ__Users__A9D10534C0663F53").IsUnique();
 
             entity.Property(e => e.Email).HasMaxLength(100);
             entity.Property(e => e.FullName).HasMaxLength(100);

@@ -12,5 +12,6 @@ namespace Repository
     {
         public List<Book> FindAll();
         public List<Book> FindAll(Expression<Func<Book, bool>> predicate);
+        List<Book> FindAllWithDetails();
     }
 }

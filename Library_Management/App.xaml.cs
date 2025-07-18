@@ -23,7 +23,7 @@ namespace Library_Management
         {
             var service = new ServiceCollection();
             service.AddDbContext<LibraryDbContext>(option => 
-            option.UseSqlServer("Data Source=DELLG15;Initial Catalog=LibraryManagement;Integrated Security=True;TrustServerCertificate=True").UseLazyLoadingProxies());
+            option.UseSqlServer("Data Source=ADMIN\\NGUYENSQL;Initial Catalog=LibraryManagement;Integrated Security=True;TrustServerCertificate=True").UseLazyLoadingProxies());
 
             service.AddScoped<IUserRepository, UserRepository>();
             service.AddScoped<IPublisherRepository, PublisherRepository>();
