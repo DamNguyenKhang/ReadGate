@@ -41,10 +41,5 @@ namespace View
             MainContentControl.Content = _bookManagementControl;
         }
 
-        //private void ManageUsers_Click(object sender, RoutedEventArgs e)
-        //{
-        //    MainContentControl.Content = _bookManagementControl;
-        //}
-
     }
 }

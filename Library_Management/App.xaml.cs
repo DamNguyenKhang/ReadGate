@@ -29,9 +29,11 @@ namespace Library_Management
             service.AddScoped<IPublisherRepository, PublisherRepository>();
             service.AddScoped<IBookCategoryRepository, BookCategoryRepository>();
             service.AddScoped<IBookRepository, BookRepository>();
+            service.AddScoped<IOtpVerificationRepository, OtpVerificationRepository>();
             service.AddScoped<AuthenticationService>();
             service.AddScoped<UserService>();
             service.AddScoped<BookService>();
+            service.AddScoped<EmailService>();
             service.AddTransient<Login>();
             service.AddTransient<Register>();
             service.AddTransient<AdminWindow>();

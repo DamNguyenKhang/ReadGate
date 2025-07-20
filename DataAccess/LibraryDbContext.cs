@@ -23,6 +23,8 @@ public partial class LibraryDbContext : DbContext
 
     public virtual DbSet<BorrowReceipt> BorrowReceipts { get; set; }
 
+    public virtual DbSet<OtpVerification> OtpVerifications { get; set; }
+
     public virtual DbSet<Publisher> Publishers { get; set; }
 
     public virtual DbSet<User> Users { get; set; }
@@ -92,6 +94,18 @@ public partial class LibraryDbContext : DbContext
                 .HasConstraintName("FK__BorrowRec__UserI__49C3F6B7");
         });
 
+        modelBuilder.Entity<OtpVerification>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__OtpVerif__3214EC077141CDB6");
+
+            entity.ToTable("OtpVerification");
+
+            entity.Property(e => e.CreatedAt).HasColumnType("datetime");
+            entity.Property(e => e.Email).HasMaxLength(256);
+            entity.Property(e => e.ExpiresAt).HasColumnType("datetime");
+            entity.Property(e => e.OtpCode).HasMaxLength(10);
+        });
+
         modelBuilder.Entity<Publisher>(entity =>
         {
             entity.HasKey(e => e.PublisherId).HasName("PK__Publishe__4C657FAB2C85B4BF");
@@ -108,6 +122,7 @@ public partial class LibraryDbContext : DbContext
             entity.Property(e => e.Email).HasMaxLength(100);
             entity.Property(e => e.FullName).HasMaxLength(100);
             entity.Property(e => e.PasswordHash).HasMaxLength(255);
+            entity.Property(e => e.Phone).HasMaxLength(20);
             entity.Property(e => e.Role).HasMaxLength(50);
         });
 

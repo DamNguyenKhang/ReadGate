@@ -1,10 +1,12 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
 using DataAccess;
 using Microsoft.Extensions.DependencyInjection;
 using Service;
 using Utils;
-using Validate = Utils.Validate;
+using Validator = Utils.Validator;
 
 namespace View
 {
@@ -14,48 +16,57 @@ namespace View
     public partial class Register : Window
     {
         private readonly UserService _userService;
+        private readonly EmailService _emailService;
         private readonly IServiceProvider _serviceProvider;
-        public Register(UserService userService, IServiceProvider serviceProvider)
+        public Register(UserService userService, IServiceProvider serviceProvider, EmailService emailService)
         {
             _userService = userService;
             _serviceProvider = serviceProvider;
+            _emailService = emailService;
             InitializeComponent();
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
+            // Gọi tất cả validate và gom lại kết quả
+            bool isEmailValid = ViewValidator.ValidateInput(txtEmail, txtEmailError, Validator.ValidateEmail);
+            bool isPasswordValid = ViewValidator.ValidateInput(PasswordBox, txtPasswordError, Validator.ValidatePassword);
+            bool isFullNameValid = ViewValidator.ValidateInput(txtFullName, txtFullNameError, val => Validator.ValidateRequired(val, "Full name"));
+            bool isRePasswordValid = ViewValidator.ValidateInput(ConfirmPasswordBox, txtConfirmPasswordError, val => Validator.ValidateRequired(val, "Confirm password"));
+            bool isPhoneValid = ViewValidator.ValidateInput(txtPhone, txtPhoneError, Validator.ValidatePhoneNumber);
+
+            // Nếu có lỗi, thì dừng lại
+            if (!isEmailValid || !isPasswordValid || !isFullNameValid || !isRePasswordValid || !isPhoneValid)
+            {
+                return;
+            }
+
+            // So sánh password và re-password
+            if (PasswordBox.Password != ConfirmPasswordBox.Password)
+            {
+                txtConfirmPasswordError.Text = "Confirm password does not match entered password";
+                txtConfirmPasswordError.Visibility = Visibility.Visible;
+                return;
+            }
+
             try
             {
-                string email = Validate.ValidateEmail(txtEmail.Text.Trim());
+                string email = txtEmail.Text.Trim();
+                string otp = txtOTP.Text;
+                _emailService.VerifyOtp(email, otp);
                 string password = PasswordBox.Password;
-                string rePassword = RePasswordBox.Password;
-                string fullName = Validate.NormalizeName(txtFullName.Text.Trim());
-                string role = txtRole.Text.Trim();
-
-                // Kiểm tra dữ liệu đầu vào
-                if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password) || string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(rePassword))
-                {
-                    MessageBox.Show("Please fill in all required fields.", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    return;
-                }
-
-                if (!password.Equals(rePassword))
-                {
-                    MessageBox.Show("Re-password does not match entered password", "Validation Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                    return;
-                }
-
                 string passwordHash = PasswordEncoder.HashPassword(password);
-                // Tạo đối tượng user
+                string fullName = Validator.NormalizeName(txtFullName.Text.Trim());
+                string phone = Validator.ValidatePhoneNumber(txtPhone.Text.Trim());
+
                 User user = new User
                 {
                     Email = email,
                     PasswordHash = passwordHash,
                     FullName = fullName,
-                    Role = role
+                    Role = "CUSTOMER"
                 };
 
-                // Thêm user qua service
                 bool isSuccess = _userService.AddUser(user);
 
                 if (isSuccess)
@@ -72,16 +83,50 @@ namespace View
             }
             catch (Exception ex)
             {
-                // Bắt và hiển thị lỗi
                 MessageBox.Show($"Unexpected error: {ex.Message}", "Exception", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
 
         private void Hyperlink_Login_Click(object sender, EventArgs e)
         {
             var login = _serviceProvider.GetRequiredService<Login>();
             login.Show();
             this.Close();
+        }
+
+        private void UniversalInputChanged(object sender, RoutedEventArgs e)
+        {
+            ViewValidator.UniversalInputChanged(sender, e);
+        }
+
+        private void SendOTP_Click(object sender, RoutedEventArgs e)
+        {
+            bool isEmailValid = ViewValidator.ValidateInput(txtEmail, txtEmailError, Validator.ValidateEmail);
+            if (!isEmailValid)
+            {
+                return;
+            }
+            string email = txtEmail.Text.Trim();
+
+
+            // Gửi OTP
+            try
+            {
+                string otp = _emailService.GenerateOtp(6);
+                _emailService.SendOtp(email, otp); // Gửi email OTP và lưu DB
+
+                MessageBox.Show("Mã OTP đã được gửi về email của bạn.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không thể gửi OTP: " + ex.Message, "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void OTP_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            e.Handled = !char.IsDigit(e.Text, 0);
         }
 
     }

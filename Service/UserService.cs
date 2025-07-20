@@ -30,6 +30,7 @@ namespace Service
 
         public void DeleteUser(int id) => _userRepository.Delete(id);
 
+        public void UpdateUser(User user) => _userRepository.Update(user);
         
     }
 }

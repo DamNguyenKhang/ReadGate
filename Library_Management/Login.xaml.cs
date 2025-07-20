@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using Microsoft.Extensions.DependencyInjection;
 using Service;
 using Utils;
@@ -22,16 +23,13 @@ namespace View
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
+            bool isEmailValid = ViewValidator.ValidateInput(txtEmail, txtEmailError, val => Validator.ValidateRequired(val, "Email"));
+            bool isPasswordValid = ViewValidator.ValidateInput(PasswordBox, txtPasswordError, val => Validator.ValidateRequired(val, "Password"));
+            if (!isEmailValid || !isPasswordValid) return;
             try
             {
-                string email = Validate.ValidateEmail(txtEmail.Text.Trim());
+                string email = txtEmail.Text.Trim();
                 string password = PasswordBox.Password;
-
-                if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
-                {
-                    MessageBox.Show("Email and Password can not be empty", "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
-                    return;
-                }
 
                 var user = _authenticationService.Login(email, password);
                 if (user == null)
@@ -66,5 +64,12 @@ namespace View
             register.Show();
             this.Close();
         }
+
+        private void UniversalInputChanged(object sender, RoutedEventArgs e)
+        {
+            ViewValidator.UniversalInputChanged(sender, e);
+        }
+
     }
+
 }
