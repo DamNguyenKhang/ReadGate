@@ -1,0 +1,353 @@
+﻿<UserControl x:Class="View.UserControls.ReportsAndStatistics"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="900"
+             Background="#F5F5F5">
+
+    <UserControl.Resources>
+        <Style x:Key="StatCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#DDDDDD" BlurRadius="5" ShadowDepth="2" Opacity="0.3"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="StatNumberStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="32"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,10"/>
+        </Style>
+
+        <Style x:Key="StatLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#666666"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#2C3E50"/>
+            <Setter Property="Margin" Value="15,20,15,10"/>
+        </Style>
+
+        <Style x:Key="ChartButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#3498DB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#2980B9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+            <!-- Header -->
+            <TextBlock Text="📊 Reports and Statistics" 
+                      FontSize="28" 
+                      FontWeight="Bold" 
+                      Foreground="#2C3E50" 
+                      Margin="0,0,0,20"/>
+
+            <!-- Statistics Overview -->
+            <TextBlock Text="📈 Library Overview" 
+                      Style="{StaticResource SectionHeaderStyle}"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Total Books -->
+                <Border Grid.Column="0" Style="{StaticResource StatCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="📚" FontSize="24" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="TotalBooksText" Text="1,245" 
+                                  Style="{StaticResource StatNumberStyle}"
+                                  Foreground="#E74C3C"/>
+                        <TextBlock Text="Total Books" 
+                                  Style="{StaticResource StatLabelStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Available Books -->
+                <Border Grid.Column="1" Style="{StaticResource StatCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="✅" FontSize="24" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="AvailableBooksText" Text="987" 
+                                  Style="{StaticResource StatNumberStyle}"
+                                  Foreground="#27AE60"/>
+                        <TextBlock Text="Available Books" 
+                                  Style="{StaticResource StatLabelStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Borrowed Books -->
+                <Border Grid.Column="2" Style="{StaticResource StatCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="📖" FontSize="24" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="BorrowedBooksText" Text="258" 
+                                  Style="{StaticResource StatNumberStyle}"
+                                  Foreground="#F39C12"/>
+                        <TextBlock Text="Currently Borrowed" 
+                                  Style="{StaticResource StatLabelStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Total Users -->
+                <Border Grid.Column="3" Style="{StaticResource StatCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="👥" FontSize="24" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="TotalUsersText" Text="342" 
+                                  Style="{StaticResource StatNumberStyle}"
+                                  Foreground="#9B59B6"/>
+                        <TextBlock Text="Registered Users" 
+                                  Style="{StaticResource StatLabelStyle}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Monthly Statistics -->
+            <TextBlock Text="📅 Monthly Statistics" 
+                      Style="{StaticResource SectionHeaderStyle}"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Books Borrowed This Month -->
+                <Border Grid.Column="0" Style="{StaticResource StatCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="📊" FontSize="24" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="MonthlyBorrowedText" Text="127" 
+                                  Style="{StaticResource StatNumberStyle}"
+                                  Foreground="#3498DB"/>
+                        <TextBlock Text="Books Borrowed This Month" 
+                                  Style="{StaticResource StatLabelStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Books Returned This Month -->
+                <Border Grid.Column="1" Style="{StaticResource StatCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="✅" FontSize="24" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="MonthlyReturnedText" Text="98" 
+                                  Style="{StaticResource StatNumberStyle}"
+                                  Foreground="#2ECC71"/>
+                        <TextBlock Text="Books Returned This Month" 
+                                  Style="{StaticResource StatLabelStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- New Users This Month -->
+                <Border Grid.Column="2" Style="{StaticResource StatCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="👤" FontSize="24" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="NewUsersText" Text="23" 
+                                  Style="{StaticResource StatNumberStyle}"
+                                  Foreground="#E67E22"/>
+                        <TextBlock Text="New Users This Month" 
+                                  Style="{StaticResource StatLabelStyle}"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Reports Section -->
+            <TextBlock Text="📋 Reports" 
+                      Style="{StaticResource SectionHeaderStyle}"/>
+
+            <Border Background="White" 
+                    CornerRadius="8" 
+                    BorderBrush="#E0E0E0" 
+                    BorderThickness="1" 
+                    Margin="10" 
+                    Padding="20">
+                <StackPanel>
+                    <TextBlock Text="Generate Reports" 
+                              FontSize="16" 
+                              FontWeight="Bold" 
+                              Margin="0,0,0,15"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                            <TextBlock Text="📊 Chart Reports" 
+                                      FontWeight="Bold" 
+                                      Margin="0,0,0,10"/>
+                            <Button Content="📈 Borrowing Trends" 
+                                    Style="{StaticResource ChartButtonStyle}"
+                                    HorizontalAlignment="Stretch"
+                                    Click="BorrowingTrends_Click"/>
+                            <Button Content="📚 Popular Books" 
+                                    Style="{StaticResource ChartButtonStyle}"
+                                    HorizontalAlignment="Stretch"
+                                    Click="PopularBooks_Click"/>
+                            <Button Content="👥 User Activity" 
+                                    Style="{StaticResource ChartButtonStyle}"
+                                    HorizontalAlignment="Stretch"
+                                    Click="UserActivity_Click"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                            <TextBlock Text="📄 Export Reports" 
+                                      FontWeight="Bold" 
+                                      Margin="0,0,0,10"/>
+                            <Button Content="📋 Monthly Report (PDF)" 
+                                    Style="{StaticResource ChartButtonStyle}"
+                                    Background="#E74C3C"
+                                    HorizontalAlignment="Stretch"
+                                    Click="ExportMonthlyPDF_Click"/>
+                            <Button Content="📊 Statistics Report (Excel)" 
+                                    Style="{StaticResource ChartButtonStyle}"
+                                    Background="#27AE60"
+                                    HorizontalAlignment="Stretch"
+                                    Click="ExportExcel_Click"/>
+                            <Button Content="👥 User List (CSV)" 
+                                    Style="{StaticResource ChartButtonStyle}"
+                                    Background="#F39C12"
+                                    HorizontalAlignment="Stretch"
+                                    Click="ExportUserCSV_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Most Popular Books -->
+            <TextBlock Text="⭐ Most Popular Books" 
+                      Style="{StaticResource SectionHeaderStyle}"/>
+
+            <Border Background="White" 
+                    CornerRadius="8" 
+                    BorderBrush="#E0E0E0" 
+                    BorderThickness="1" 
+                    Margin="10" 
+                    Padding="20">
+                <DataGrid x:Name="PopularBooksDataGrid"
+                         AutoGenerateColumns="False"
+                         IsReadOnly="True"
+                         HeadersVisibility="Column"
+                         GridLinesVisibility="None"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         RowHeight="35"
+                         ColumnHeaderHeight="40">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Rank" Binding="{Binding Rank}" Width="60"/>
+                        <DataGridTextColumn Header="Book Title" Binding="{Binding Title}" Width="*"/>
+                        <DataGridTextColumn Header="Author" Binding="{Binding Author}" Width="200"/>
+                        <DataGridTextColumn Header="Times Borrowed" Binding="{Binding BorrowCount}" Width="120"/>
+                        <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="150"/>
+                    </DataGrid.Columns>
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#ECF0F1"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Padding" Value="10,8"/>
+                            <Setter Property="BorderBrush" Value="#BDC3C7"/>
+                            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#F8F9FA"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                </DataGrid>
+            </Border>
+
+            <!-- Active Users -->
+            <TextBlock Text="🏆 Most Active Users" 
+                      Style="{StaticResource SectionHeaderStyle}"/>
+
+            <Border Background="White" 
+                    CornerRadius="8" 
+                    BorderBrush="#E0E0E0" 
+                    BorderThickness="1" 
+                    Margin="10" 
+                    Padding="20">
+                <DataGrid x:Name="ActiveUsersDataGrid"
+                         AutoGenerateColumns="False"
+                         IsReadOnly="True"
+                         HeadersVisibility="Column"
+                         GridLinesVisibility="None"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         RowHeight="35"
+                         ColumnHeaderHeight="40">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Rank" Binding="{Binding Rank}" Width="60"/>
+                        <DataGridTextColumn Header="User Name" Binding="{Binding UserName}" Width="*"/>
+                        <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="250"/>
+                        <DataGridTextColumn Header="Books Borrowed" Binding="{Binding BooksCount}" Width="120"/>
+                        <DataGridTextColumn Header="Join Date" Binding="{Binding JoinDate}" Width="150"/>
+                    </DataGrid.Columns>
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#ECF0F1"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Padding" Value="10,8"/>
+                            <Setter Property="BorderBrush" Value="#BDC3C7"/>
+                            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#F8F9FA"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                </DataGrid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

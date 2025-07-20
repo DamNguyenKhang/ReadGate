@@ -64,7 +64,9 @@ namespace View
                     Email = email,
                     PasswordHash = passwordHash,
                     FullName = fullName,
-                    Role = "CUSTOMER"
+                    Role = "CUSTOMER",
+                    Phone = phone,
+                    Status = "ACTIVE"
                 };
 
                 bool isSuccess = _userService.AddUser(user);

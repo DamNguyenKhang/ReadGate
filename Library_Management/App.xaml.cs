@@ -38,7 +38,10 @@ namespace Library_Management
             service.AddTransient<Register>();
             service.AddTransient<AdminWindow>();
             service.AddTransient<BookManagementControl>();
+            service.AddTransient<UserInfoControl>();
             service.AddTransient<CustomerWindow>();
+            service.AddTransient<ForgotPassword>();
+            service.AddTransient<ReportsAndStatistics>();
 
             _serviceProvider = service.BuildServiceProvider();
             var login = _serviceProvider.GetRequiredService<Login>();

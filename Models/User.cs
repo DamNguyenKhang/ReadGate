@@ -17,5 +17,7 @@ public partial class User
 
     public string? Phone { get; set; }
 
+    public string? Status { get; set; }
+
     public virtual ICollection<BorrowReceipt> BorrowReceipts { get; set; } = new List<BorrowReceipt>();
 }

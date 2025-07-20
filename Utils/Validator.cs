@@ -41,7 +41,7 @@ namespace Utils
                 throw new Exception("Phone is required");
 
             // Chỉ cho phép chuỗi gồm 9 đến 11 chữ số
-            if (Regex.IsMatch(phone, @"^\d{9,11}$"))
+            if (!Regex.IsMatch(phone, @"^\d{9,11}$"))
                 throw new Exception("Phone number must be a string of 9 to 11 digits");
             return phone;
         }

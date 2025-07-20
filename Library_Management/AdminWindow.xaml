@@ -49,11 +49,23 @@
                            Orientation="Horizontal" 
                            VerticalAlignment="Center" 
                            Margin="0,0,20,0">
+                    <!-- User Info Button -->
+                    <Button x:Name="UserInfoButton"
+                            Content="👤 User Info" 
+                            Style="{StaticResource ModernButton}" 
+                            Background="#3498DB"
+                            Width="90" 
+                            Height="30"
+                            Margin="0,0,10,0"
+                            Click="UserInfo_Click"
+                            ToolTip="Xem thông tin tài khoản"/>
+
                     <TextBlock Text="Hello, Admin" 
                               Foreground="White" 
                               FontSize="14" 
                               VerticalAlignment="Center" 
                               Margin="0,0,15,0"/>
+
                     <Button Content="Logout" 
                             Style="{StaticResource DeleteButton}" 
                             Width="80" 
@@ -105,11 +117,12 @@
                             Margin="10,5" 
                             Height="40" 
                             HorizontalAlignment="Stretch" 
+                            Click="ReportsAndStatistics_Click"
                             />
                 </StackPanel>
             </Border>
 
-            
+
             <ContentControl x:Name="MainContentControl" Grid.Column="1"
                 VerticalAlignment="Stretch"
                 HorizontalAlignment="Stretch"/>

@@ -24,14 +24,16 @@ namespace View
     public partial class AdminWindow : Window
     {
         private readonly BookManagementControl _bookManagementControl;
+        private readonly UserInfoControl _userInfoControl;
+        private readonly ReportsAndStatistics _reportsAndStatisticsControl;
         //private readonly UserManagementControl _userManagementControl;
 
-        public AdminWindow(BookManagementControl bookManagementControl)
+        public AdminWindow(BookManagementControl bookManagementControl, UserInfoControl userInfoControl, ReportsAndStatistics reportsAndStatistics)
         {
             InitializeComponent();
-
+            _userInfoControl = userInfoControl;
             _bookManagementControl = bookManagementControl;
-
+            _reportsAndStatisticsControl = reportsAndStatistics;
             MainContentControl.Content = _bookManagementControl;
         }
 
@@ -39,6 +41,16 @@ namespace View
         private void ManageBooks_Click(object sender, RoutedEventArgs e)
         {
             MainContentControl.Content = _bookManagementControl;
+        }
+
+        private void UserInfo_Click(object sender, RoutedEventArgs e)
+        {
+            MainContentControl.Content = _userInfoControl;
+        }
+
+        private void ReportsAndStatistics_Click(object sender, RoutedEventArgs e)
+        {
+            MainContentControl.Content = _reportsAndStatisticsControl;
         }
 
     }

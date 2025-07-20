@@ -20,8 +20,27 @@ public class EmailService
         _userRepository = userRepository;
     }
 
-    public void SendOtp(string recipientEmail, string otp)
+    public void SendOtp(string recipientEmail, string otp, bool? isChangePassword = false)
     {
+        if (isChangePassword == false)
+        {
+            // Đang đăng ký, phải kiểm tra email chưa tồn tại
+            bool isEmailExisted = _userRepository.FindByEmail(recipientEmail) != null;
+            if (isEmailExisted)
+            {
+                throw new Exception("Email already exists");
+            }
+        }
+        else
+        {
+            // Đổi mật khẩu thì email phải tồn tại
+            bool isEmailExisted = _userRepository.FindByEmail(recipientEmail) != null;
+            if (!isEmailExisted)
+            {
+                throw new Exception("Email does not exist");
+            }
+        }
+
         try
         {
             var message = new MimeMessage();
@@ -124,11 +143,7 @@ public class EmailService
 
     public void VerifyOtp(string email, string otp)
     {
-        bool isEmailExisted = _userRepository.FindByEmail(email) != null;
-        if (isEmailExisted)
-        {
-            throw new Exception("Email is already existed");
-        }
+        
         var otpVerification = _otpVerificationRepository.FindCurrentOtp(email, otp);
         if (otpVerification == null || otpVerification.ExpiresAt < DateTime.UtcNow)
         {

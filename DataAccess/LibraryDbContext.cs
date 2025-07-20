@@ -124,6 +124,7 @@ public partial class LibraryDbContext : DbContext
             entity.Property(e => e.PasswordHash).HasMaxLength(255);
             entity.Property(e => e.Phone).HasMaxLength(20);
             entity.Property(e => e.Role).HasMaxLength(50);
+            entity.Property(e => e.Status).HasMaxLength(20);
         });
 
         OnModelCreatingPartial(modelBuilder);

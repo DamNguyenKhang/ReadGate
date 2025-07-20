@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using Core;
 using Microsoft.Extensions.DependencyInjection;
 using Service;
 using Utils;
@@ -39,6 +40,7 @@ namespace View
                 }
                 else
                 {
+                    SessionManager.SetCurrentUser(user);
                     if (user.Role.ToLower().Equals("admin"))
                     {
                         var adminWindow = _serviceProvider.GetRequiredService<AdminWindow>();
@@ -68,6 +70,13 @@ namespace View
         private void UniversalInputChanged(object sender, RoutedEventArgs e)
         {
             ViewValidator.UniversalInputChanged(sender, e);
+        }
+
+        private void ForgotPassword_Click(object sender, RoutedEventArgs e)
+        {
+            var forgotPassword = _serviceProvider.GetRequiredService<ForgotPassword>();
+            forgotPassword.Show();
+            this.Close();
         }
 
     }

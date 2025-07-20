@@ -15,6 +15,7 @@ namespace Service
 
         public User GetUserById(int id) => _userRepository.FindById(id);
 
+        public User GetUserByEmail(string email) => _userRepository.FindByEmail(email);
         public bool AddUser(User user)
         {
             // Kiểm tra email đã tồn tại chưa
@@ -30,7 +31,7 @@ namespace Service
 
         public void DeleteUser(int id) => _userRepository.Delete(id);
 
-        public void UpdateUser(User user) => _userRepository.Update(user);
+        public bool UpdateUser(User user) => _userRepository.Update(user);
         
     }
 }

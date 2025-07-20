@@ -39,7 +39,6 @@ namespace View.UserControls
             DataContext = this;
         }
 
-
         private void LoadBooks(
             int? categoryId = null,
             int? publisherId = null,
