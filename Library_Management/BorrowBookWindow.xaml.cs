@@ -315,31 +315,30 @@ namespace View
 
         private void ViewInfo_Click(object sender, RoutedEventArgs e)
             {
-            //    try
-            //    {
-            //        if (!_userId.HasValue)
-            //        {
-            //            MessageBox.Show("Vui lòng đăng nhập trước khi xem thông tin người dùng!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Warning);
-            //            return;
-            //        }
+            try
+            {
+                if (!_userId.HasValue)
+                {
+                    MessageBox.Show("Vui lòng đăng nhập trước khi xem thông tin người dùng!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
 
-            //        var userInfoWindow = _serviceProvider.GetService<UserInfoWindow>();
-            //        if (userInfoWindow != null)
-            //        {
-            //            userInfoWindow.SetUserId(_userId.Value);
-            //            userInfoWindow.Show();
-            //            this.Close();
-            //        }
-            //        else
-            //        {
-            //            MessageBox.Show("Không thể mở cửa sổ thông tin người dùng!", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
-            //        }
-            //    }
-            //    catch (Exception ex)
-            //    {
-            //        MessageBox.Show($"Lỗi khi mở thông tin người dùng: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
-            //    }
+                var userInfoWindow = _serviceProvider.GetService<EditProfile>();
+                if (userInfoWindow != null)
+                {
+                    userInfoWindow.Show();
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Không thể mở cửa sổ thông tin người dùng!", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi mở thông tin người dùng: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
 
             private void Logout_Click(object sender, RoutedEventArgs e)
             {

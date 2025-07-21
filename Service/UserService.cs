@@ -31,17 +31,25 @@ namespace Service
         }
 
         public void DeleteUser(int id) => _userRepository.Delete(id);
-
-        // Phương thức để đặt người dùng hiện tại
         public void SetCurrentUser(User user)
         {
             _currentUser = user;
         }
 
-        // Phương thức để lấy người dùng hiện tại
         public User GetCurrentUser()
         {
             return _currentUser;
+        }
+
+        public void UpdateUser(User user)
+        {
+            var existingUser = _userRepository.FindByEmail(user.Email);
+            if (existingUser != null && existingUser.UserId != user.UserId)
+            {
+                throw new Exception("Email already exists");
+            }
+            _userRepository.Update(user);
+            _currentUser = user;
         }
     }
 }

@@ -146,15 +146,15 @@ namespace View
 
         private void ViewInfo_Click(object sender, RoutedEventArgs e)
         {
-            //try
-            //{
-            //    var userInfoWindow = _serviceProvider.GetRequiredService<UserInfoWindow>();
-            //    userInfoWindow.Show();
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show($"Lỗi khi mở thông tin người dùng: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
-            //}
+            try
+            {
+                var userInfoWindow = _serviceProvider.GetRequiredService<EditProfile>();
+                userInfoWindow.Show();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi mở thông tin người dùng: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void Logout_Click(object sender, RoutedEventArgs e)
