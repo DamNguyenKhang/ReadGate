@@ -28,5 +28,25 @@ namespace Repository
         public List<Book> FindAll() => base.FindAll();
         public List<Book> FindAll(Expression<Func<Book, bool>> predicate) => base.FindAll(predicate);
         
+    
+
+    public Book? GetById(int bookId)
+        {
+            return _context.Books
+                .Include(b => b.Category)
+                .Include(b => b.Publisher)
+                .FirstOrDefault(b => b.BookId == bookId);
+        }
+
+        public void UpdateBook(Book book)
+        {
+            _context.Books.Update(book);
+            _context.SaveChanges();
+        }
+
+        public Book FindById(int id)
+        {
+            return _context.Books.FirstOrDefault(b => b.BookId == id);
+        }
     }
 }

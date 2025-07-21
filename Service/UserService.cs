@@ -6,7 +6,9 @@ namespace Service
     public class UserService
     {
         private readonly IUserRepository _userRepository;
-        public UserService (IUserRepository userRepository)
+        private User _currentUser; // Lưu thông tin người dùng hiện tại
+
+        public UserService(IUserRepository userRepository)
         {
             _userRepository = userRepository;
         }
@@ -30,6 +32,16 @@ namespace Service
 
         public void DeleteUser(int id) => _userRepository.Delete(id);
 
-        
+        // Phương thức để đặt người dùng hiện tại
+        public void SetCurrentUser(User user)
+        {
+            _currentUser = user;
+        }
+
+        // Phương thức để lấy người dùng hiện tại
+        public User GetCurrentUser()
+        {
+            return _currentUser;
+        }
     }
 }

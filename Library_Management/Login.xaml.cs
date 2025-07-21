@@ -13,10 +13,13 @@ namespace View
     {
         private readonly AuthenticationService _authenticationService;
         private readonly IServiceProvider _serviceProvider;
-        public Login(AuthenticationService authenticationService, IServiceProvider serviceProvider)
+        private readonly UserService _userService;
+
+        public Login(AuthenticationService authenticationService, IServiceProvider serviceProvider, UserService userService)
         {
             _authenticationService = authenticationService;
             _serviceProvider = serviceProvider;
+            _userService = userService;
             InitializeComponent();
         }
 
@@ -41,6 +44,7 @@ namespace View
                 }
                 else
                 {
+                    _userService.SetCurrentUser(user); // Lưu thông tin người dùng hiện tại
                     if (user.Role.ToLower().Equals("admin"))
                     {
                         var adminWindow = _serviceProvider.GetRequiredService<AdminWindow>();

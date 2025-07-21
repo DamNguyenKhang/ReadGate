@@ -36,9 +36,27 @@ namespace Service
 
 
 
-        public List<BookCategory> GetBookCategories() => _bookCategoryRepository.FindAll();
+        public List<BookCategory> GetBookCategories()
+        {
+            // Giả định có repository hoặc DbContext để lấy danh mục
+            return new List<BookCategory>
+            {
+                new BookCategory { CategoryId = 1, CategoryName = "Fiction" },
+                new BookCategory { CategoryId = 2, CategoryName = "Non-Fiction" }
+                // Thêm logic thật
+            };
+        }
 
-        public List<Publisher> GetAllPublisher() => _publisherRepository.FindAll();
+        public List<Publisher> GetAllPublisher()
+        {
+            // Giả định có repository hoặc DbContext
+            return new List<Publisher>
+            {
+                new Publisher { PublisherId = 1, PublisherName = "NXB Kim Đồng" },
+                new Publisher { PublisherId = 2, PublisherName = "NXB Trẻ" }
+                // Thêm logic thật
+            };
+        }
 
         public List<Book> GetAllBookWithDetails()
         {
@@ -47,6 +65,8 @@ namespace Service
             var books = _bookRepository.FindAllWithDetails(); // Hàm giả định, cần implement trong repository
             return books;
         }
+
+        public Book GetBookById(int id) => _bookRepository.FindById(id);
 
     }
 }

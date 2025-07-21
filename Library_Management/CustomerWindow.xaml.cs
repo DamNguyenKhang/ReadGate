@@ -8,13 +8,11 @@ using DataAccess;
 
 namespace View
 {
-    /// <summary>
-    /// Interaction logic for CustomerWindow.xaml
-    /// </summary>
     public partial class CustomerWindow : Window
     {
         private readonly IServiceProvider _serviceProvider;
         private readonly BookService _bookService;
+        private readonly UserService _userService;
         public ObservableCollection<Book> Books { get; set; } = new();
         public ObservableCollection<BookCategory> Categories { get; set; } = new();
         public ObservableCollection<Publisher> Publishers { get; set; } = new();
@@ -23,26 +21,32 @@ namespace View
         public string SearchText { get; set; }
         public string YearFrom { get; set; }
         public string YearTo { get; set; }
-        public string CurrentUserName { get; set; } = "User"; // Giả định, thay bằng logic lấy tên thật
+        public string CurrentUserName { get; set; }
 
-        public CustomerWindow(IServiceProvider serviceProvider, BookService bookService)
+        public CustomerWindow(IServiceProvider serviceProvider, BookService bookService, UserService userService)
         {
             _serviceProvider = serviceProvider;
             _bookService = bookService;
+            _userService = userService;
             InitializeComponent();
             DataContext = this;
+            LoadCurrentUser();
             LoadBooks();
             LoadCategories();
             LoadPublishers();
-            // Giả định lấy tên người dùng từ service hoặc DI
-            CurrentUserName = GetUserName(); // Thay bằng logic thật
         }
 
-        private string GetUserName()
+        private void LoadCurrentUser()
         {
-            // Giả định: Lấy tên người dùng từ service hoặc DI
-            // Ví dụ: _serviceProvider.GetRequiredService<UserService>().GetCurrentUserName();
-            return "Customer"; // Thay bằng logic thật của bạn
+            var user = _userService.GetCurrentUser();
+            if (user != null)
+            {
+                CurrentUserName = user.FullName;
+            }
+            else
+            {
+                CurrentUserName = "Chưa đăng nhập";
+            }
         }
 
         private void LoadBooks(
@@ -120,15 +124,24 @@ namespace View
 
         private void BorrowBook_Click(object sender, RoutedEventArgs e)
         {
-            //try
-            //{
-            //    var borrowBookWindow = _serviceProvider.GetRequiredService<BorrowBookWindow>();
-            //    borrowBookWindow.Show();
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show($"Lỗi khi mở cửa sổ mượn sách: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
-            //}
+            try
+            {
+                var user = _userService.GetCurrentUser();
+                if (user == null)
+                {
+                    MessageBox.Show("Vui lòng đăng nhập trước khi mượn sách!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                var borrowBookWindow = _serviceProvider.GetRequiredService<BorrowBookWindow>();
+                borrowBookWindow.SetUserId(user.UserId); // Truyền UserId
+                borrowBookWindow.Show();
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi mở cửa sổ mượn sách: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void ViewInfo_Click(object sender, RoutedEventArgs e)
@@ -148,6 +161,8 @@ namespace View
         {
             try
             {
+                _userService.SetCurrentUser(null); // Xóa thông tin người dùng
+                LoadCurrentUser(); // Cập nhật giao diện
                 var loginWindow = _serviceProvider.GetRequiredService<Login>();
                 loginWindow.Show();
                 this.Close();
