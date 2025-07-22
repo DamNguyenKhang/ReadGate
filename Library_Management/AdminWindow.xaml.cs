@@ -29,14 +29,20 @@ namespace View
         private readonly BookManagementControl _bookManagementControl;
         private readonly UserInfoControl _userInfoControl;
         private readonly ReportsAndStatistics _reportsAndStatisticsControl;
+        private readonly BorrowingManagementControl _borrowingManagementControl;
         //private readonly UserManagementControl _userManagementControl;
 
-        public AdminWindow(BookManagementControl bookManagementControl, UserInfoControl userInfoControl, ReportsAndStatistics reportsAndStatistics)
+        public AdminWindow(BookManagementControl bookManagementControl,
+                            UserInfoControl userInfoControl,
+                            ReportsAndStatistics reportsAndStatistics,
+                            BorrowingManagementControl borrowingManagementControl
+                            )
         {
             InitializeComponent();
             _userInfoControl = userInfoControl;
             _bookManagementControl = bookManagementControl;
             _reportsAndStatisticsControl = reportsAndStatistics;
+            _borrowingManagementControl = borrowingManagementControl;
             MainContentControl.Content = _bookManagementControl;
         }
 
@@ -69,6 +75,11 @@ namespace View
 
                 this.Close();
             }
+        }
+
+        private void ManageBorrowing_Click(object sender, RoutedEventArgs e)
+        {
+            MainContentControl.Content = _borrowingManagementControl;
         }
 
 

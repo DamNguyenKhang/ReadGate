@@ -110,6 +110,7 @@
                             Margin="10,5" 
                             Height="40" 
                             HorizontalAlignment="Stretch" 
+                            Click="ManageBorrowing_Click"
                             />
 
                     <Button Content="📊 Reports and Statistics" 

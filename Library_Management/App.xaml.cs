@@ -52,6 +52,7 @@ namespace Library_Management
             service.AddTransient<ReportsAndStatistics>();
             service.AddTransient<BorrowBookWindow>();
             service.AddTransient<EditProfile>();
+            service.AddTransient<BorrowingManagementControl>();
 
             _serviceProvider = service.BuildServiceProvider();
 
