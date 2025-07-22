@@ -14,6 +14,7 @@ namespace Service
         private readonly IBookCategoryRepository _bookCategoryRepository;
         private readonly IPublisherRepository _publisherRepository;
 
+
         public BookService(IBookRepository bookRepository, IBookCategoryRepository bookCategoryRepository, IPublisherRepository publisherRepository) 
         {
             _bookRepository = bookRepository;
@@ -35,10 +36,15 @@ namespace Service
         }
 
 
+        public int GetTotalBook() => _bookRepository.FindTotalBook();
 
+        public int GetTotalBorrowedBook() => _bookRepository.FindTotalBorrowedBook();
+        public int GetTotalAvailableBook() => _bookRepository.FindTotalBook() - _bookRepository.FindTotalBorrowedBook();
+        public int GetTotalOverdueBook() => _bookRepository.FindTotalOverdueBook();
         public List<BookCategory> GetBookCategories() => _bookCategoryRepository.FindAll();
 
         public List<Publisher> GetAllPublisher() => _publisherRepository.FindAll();
-
+        public int GetTotalBorrowedQuantityThisMonth() => _bookRepository.FindTotalBorrowedQuantityThisMonth();
+        public int GetTotalReturnedQuantityThisMonth() => _bookRepository.FindTotalReturnedQuantityThisMonth();
     }
 }

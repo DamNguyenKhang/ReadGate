@@ -69,7 +69,8 @@
                     <Button Content="Logout" 
                             Style="{StaticResource DeleteButton}" 
                             Width="80" 
-                            Height="30"/>
+                            Height="30"
+                            Click="Logout_Click"/>
                 </StackPanel>
             </Grid>
         </Border>

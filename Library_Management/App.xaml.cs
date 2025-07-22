@@ -18,7 +18,7 @@ namespace Library_Management
     /// </summary>
     public partial class App : Application
     {
-        private IServiceProvider _serviceProvider;
+        public IServiceProvider _serviceProvider;
         public App()
         {
             var service = new ServiceCollection();

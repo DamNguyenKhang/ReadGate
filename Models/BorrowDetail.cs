@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Models;
 
 namespace DataAccess;
 
@@ -17,9 +18,10 @@ public partial class BorrowDetail
 
     public bool? IsPaid { get; set; }
 
-    public string? Status { get; set; }
+    public BorrowStatus? Status { get; set; }
 
     public virtual Book Book { get; set; } = null!;
 
     public virtual BorrowReceipt Receipt { get; set; } = null!;
 }
+

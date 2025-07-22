@@ -90,15 +90,16 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
                 <!-- Total Books -->
                 <Border Grid.Column="0" Style="{StaticResource StatCardStyle}">
                     <StackPanel>
                         <TextBlock Text="📚" FontSize="24" HorizontalAlignment="Center"/>
-                        <TextBlock x:Name="TotalBooksText" Text="1,245" 
+                        <TextBlock x:Name="TotalBooksText" Text="" 
                                   Style="{StaticResource StatNumberStyle}"
-                                  Foreground="#E74C3C"/>
+                                  Foreground="#3498DB"/>
                         <TextBlock Text="Total Books" 
                                   Style="{StaticResource StatLabelStyle}"/>
                     </StackPanel>
@@ -108,7 +109,7 @@
                 <Border Grid.Column="1" Style="{StaticResource StatCardStyle}">
                     <StackPanel>
                         <TextBlock Text="✅" FontSize="24" HorizontalAlignment="Center"/>
-                        <TextBlock x:Name="AvailableBooksText" Text="987" 
+                        <TextBlock x:Name="AvailableBooksText" Text="" 
                                   Style="{StaticResource StatNumberStyle}"
                                   Foreground="#27AE60"/>
                         <TextBlock Text="Available Books" 
@@ -120,7 +121,7 @@
                 <Border Grid.Column="2" Style="{StaticResource StatCardStyle}">
                     <StackPanel>
                         <TextBlock Text="📖" FontSize="24" HorizontalAlignment="Center"/>
-                        <TextBlock x:Name="BorrowedBooksText" Text="258" 
+                        <TextBlock x:Name="BorrowedBooksText" Text="" 
                                   Style="{StaticResource StatNumberStyle}"
                                   Foreground="#F39C12"/>
                         <TextBlock Text="Currently Borrowed" 
@@ -128,11 +129,22 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Total Users -->
                 <Border Grid.Column="3" Style="{StaticResource StatCardStyle}">
                     <StackPanel>
+                        <TextBlock Text="⚠️" FontSize="24" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="OverdueBooksText" Text="" 
+                  Style="{StaticResource StatNumberStyle}"
+                  Foreground="#E74C3C"/>
+                        <TextBlock Text="Overdue Books" 
+                  Style="{StaticResource StatLabelStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Total Users -->
+                <Border Grid.Column="4" Style="{StaticResource StatCardStyle}">
+                    <StackPanel>
                         <TextBlock Text="👥" FontSize="24" HorizontalAlignment="Center"/>
-                        <TextBlock x:Name="TotalUsersText" Text="342" 
+                        <TextBlock x:Name="TotalUsersText" Text="" 
                                   Style="{StaticResource StatNumberStyle}"
                                   Foreground="#9B59B6"/>
                         <TextBlock Text="Registered Users" 
@@ -179,11 +191,11 @@
                 <!-- New Users This Month -->
                 <Border Grid.Column="2" Style="{StaticResource StatCardStyle}">
                     <StackPanel>
-                        <TextBlock Text="👤" FontSize="24" HorizontalAlignment="Center"/>
-                        <TextBlock x:Name="NewUsersText" Text="23" 
+                        <TextBlock Text="⚠️" FontSize="24" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="MonthlyOverdueText" Text="" 
                                   Style="{StaticResource StatNumberStyle}"
                                   Foreground="#E67E22"/>
-                        <TextBlock Text="New Users This Month" 
+                        <TextBlock Text="Books Overdue This Month" 
                                   Style="{StaticResource StatLabelStyle}"/>
                     </StackPanel>
                 </Border>

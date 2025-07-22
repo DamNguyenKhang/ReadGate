@@ -12,7 +12,10 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Core;
 using DataAccess;
+using Library_Management;
+using Microsoft.Extensions.DependencyInjection;
 using Service;
 using View.UserControls;
 
@@ -52,6 +55,22 @@ namespace View
         {
             MainContentControl.Content = _reportsAndStatisticsControl;
         }
+
+        private void Logout_Click(object sender, RoutedEventArgs e)
+        {
+            var result = MessageBox.Show("Do you want to logout?", "Confirm Logout", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                SessionManager.Clear();
+
+                var login = ((App)Application.Current)._serviceProvider.GetRequiredService<Login>();
+                login.Show();
+
+                this.Close();
+            }
+        }
+
 
     }
 }

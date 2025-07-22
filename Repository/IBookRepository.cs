@@ -12,5 +12,10 @@ namespace Repository
     {
         public List<Book> FindAll();
         public List<Book> FindAll(Expression<Func<Book, bool>> predicate);
+        public int FindTotalBook();
+        public int FindTotalBorrowedBook();
+        public int FindTotalBorrowedQuantityThisMonth();
+        public int FindTotalReturnedQuantityThisMonth();
+        public int FindTotalOverdueBook();
     }
 }

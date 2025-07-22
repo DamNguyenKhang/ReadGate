@@ -118,11 +118,11 @@ namespace View
                 string otp = _emailService.GenerateOtp(6);
                 _emailService.SendOtp(email, otp); // Gửi email OTP và lưu DB
 
-                MessageBox.Show("Mã OTP đã được gửi về email của bạn.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Send OTP to your email successfully.", "info", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không thể gửi OTP: " + ex.Message, "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Send OTP failed: " + ex.Message, "error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

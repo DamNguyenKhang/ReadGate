@@ -15,5 +15,6 @@ namespace Repository
         public bool Add(User user);
         public bool Update(User user);
         public bool Delete(int id);
+        public int FindTotalCustomer();
     }
 }

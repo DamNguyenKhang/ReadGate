@@ -48,7 +48,6 @@ namespace View
                 return;
             }
 
-            // So sánh password và re-password
             if (PasswordBox.Password != ConfirmPasswordBox.Password)
             {
                 txtConfirmPasswordError.Text = "Confirm password does not match entered password";
@@ -113,7 +112,7 @@ namespace View
             try
             {
                 string otp = _emailService.GenerateOtp(6);
-                _emailService.SendOtp(email, otp, true); // Gửi email OTP và lưu DB
+                _emailService.SendOtp(email, otp, true); 
                 var user = _userService.GetUserByEmail(email);
                 if (user == null)
                 {
@@ -121,11 +120,11 @@ namespace View
                     return;
                 }
                 SessionManager.SetCurrentUser(user);
-                MessageBox.Show("Mã OTP đã được gửi về email của bạn.", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Send OTP to your email successfully.", "success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không thể gửi OTP: " + ex.Message, "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Send failed: " + ex.Message, "error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

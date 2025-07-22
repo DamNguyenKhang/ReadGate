@@ -32,6 +32,8 @@ namespace Service
         public void DeleteUser(int id) => _userRepository.Delete(id);
 
         public bool UpdateUser(User user) => _userRepository.Update(user);
+
+        public int GetTotalCustomer() => _userRepository.FindTotalCustomer();
         
     }
 }

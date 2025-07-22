@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using DataAccess;
 using Microsoft.EntityFrameworkCore;
+using Models;
 
 namespace Repository
 {
@@ -19,6 +20,35 @@ namespace Repository
         }
         public List<Book> FindAll() => base.FindAll();
         public List<Book> FindAll(Expression<Func<Book, bool>> predicate) => base.FindAll(predicate);
-        
+        public int FindTotalBook() => _context.Books.Sum(b => b.Quantity);
+        public int FindTotalBorrowedBook() => _context.BorrowDetails.Where(bd => bd.Status == BorrowStatus.Borrowed).Sum(bd => (int?)bd.Quantity) ?? 0;
+        public int FindTotalOverdueBook() => _context.BorrowDetails.Where(bd => bd.Status == BorrowStatus.Overdue).Sum(bd => (int?)bd.Quantity) ?? 0;
+        public int FindTotalBorrowedQuantityThisMonth()
+        {
+            var current = DateTime.Now;
+            return _context.BorrowReceipts
+                .Where(br => br.BorrowDate.Month == current.Month && br.BorrowDate.Year == current.Year)
+                .SelectMany(br => br.BorrowDetails)
+                .Where(bd => bd.Status == BorrowStatus.Borrowed)
+                .Sum(bd => (int?)bd.Quantity) ?? 0;
+        }
+
+        public int FindTotalReturnedQuantityThisMonth()
+        {
+            var current = DateTime.Now;
+            return _context.BorrowDetails
+                    .Where(bd => bd.ReturnDate.HasValue &&
+                                 bd.ReturnDate.Value.Month == current.Month &&
+                                 bd.ReturnDate.Value.Year == current.Year &&
+                                 bd.Status == BorrowStatus.Returned)
+                    .Sum(bd => (int?)bd.Quantity) ?? 0;
+        }
+
+        //public int FindTotalOverdueQuantityThisMonth()
+        //{
+        //    var current = DateTime.Now;
+        //    return _context.BorrowDetails
+        //                    .Where(bd => bd.)
+        //}
     }
 }

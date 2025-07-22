@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
+using Models;
 
 namespace DataAccess;
 
@@ -71,8 +72,9 @@ public partial class LibraryDbContext : DbContext
                 .HasColumnType("money");
             entity.Property(e => e.IsPaid).HasDefaultValue(false);
             entity.Property(e => e.Status)
+                .HasConversion<string>()
                 .HasMaxLength(20)
-                .HasDefaultValue("Borrowed");
+                .HasDefaultValue(BorrowStatus.Borrowed);
 
             entity.HasOne(d => d.Book).WithMany(p => p.BorrowDetails)
                 .HasForeignKey(d => d.BookId)

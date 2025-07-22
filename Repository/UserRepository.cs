@@ -22,5 +22,8 @@ namespace Repository
 
         public User FindByEmail(string email) => _context.Users.FirstOrDefault(u => u.Email == email);
 
+        public int FindTotalCustomer() => _context.Users.Where(u => u.Role.Equals("CUSTOMER")).Count();
+
+
     }
 }

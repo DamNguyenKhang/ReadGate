@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Service;
 
 namespace View.UserControls
 {
@@ -20,9 +21,29 @@ namespace View.UserControls
     /// </summary>
     public partial class ReportsAndStatistics : UserControl
     {
-        public ReportsAndStatistics()
+        private readonly BookService _bookService;
+        private readonly UserService _userService;
+        public ReportsAndStatistics(UserService userService, BookService bookService)
         {
             InitializeComponent();
+            _userService = userService;
+            _bookService = bookService;
+            LoadOverview();
+            LoadMonthlyStatistic();
+        }
+        private void LoadOverview()
+        {
+            TotalBooksText.Text = _bookService.GetTotalBook().ToString();
+            AvailableBooksText.Text = _bookService.GetTotalAvailableBook().ToString();
+            BorrowedBooksText.Text = _bookService.GetTotalBorrowedBook().ToString();
+            TotalUsersText.Text = _userService.GetTotalCustomer().ToString();
+        }
+
+        private void LoadMonthlyStatistic()
+        {
+            MonthlyBorrowedText.Text = _bookService.GetTotalBorrowedQuantityThisMonth().ToString();
+            MonthlyReturnedText.Text = _bookService.GetTotalReturnedQuantityThisMonth().ToString();
+            OverdueBooksText.Text = _bookService.GetTotalOverdueBook().ToString();
         }
 
         private void BorrowingTrends_Click(object sender, RoutedEventArgs e)
