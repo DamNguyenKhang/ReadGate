@@ -7,6 +7,8 @@ using System.Windows.Data;
 using System.Globalization;
 using System.Collections.Generic;
 using BCrypt.Net; // Thêm thư viện BCrypt
+using System.Windows.Controls; // For Button, DataGridRow
+using System.Windows.Media; // For VisualTreeHelper
 
 namespace View
 {
@@ -193,7 +195,6 @@ namespace View
             try
             {
                 _userService.SetCurrentUser(null);
-
                 NavigateToLogin();
             }
             catch (Exception ex)
@@ -207,6 +208,51 @@ namespace View
             var loginWindow = _serviceProvider.GetRequiredService<Login>();
             loginWindow.Show();
             this.Close();
+        }
+
+        private void ToggleDetails_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (sender is Button button)
+                {
+                    // Find the DataGridRow by traversing the visual tree
+                    var row = FindAncestor<DataGridRow>(button);
+                    if (row != null)
+                    {
+                        // Toggle the row details visibility
+                        row.DetailsVisibility = row.DetailsVisibility == Visibility.Visible
+                            ? Visibility.Collapsed
+                            : Visibility.Visible;
+                    }
+                    else
+                    {
+                        MessageBox.Show("Không thể tìm thấy hàng chứa nút.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Sự kiện không được kích hoạt từ một nút.", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lỗi khi mở/đóng chi tiết: {ex.Message}", "Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        // Helper method to find the ancestor of a specific type in the visual tree
+        private static T FindAncestor<T>(DependencyObject current) where T : DependencyObject
+        {
+            while (current != null)
+            {
+                if (current is T ancestor)
+                {
+                    return ancestor;
+                }
+                current = VisualTreeHelper.GetParent(current);
+            }
+            return null;
         }
     }
 
