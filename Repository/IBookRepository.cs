@@ -17,5 +17,11 @@ namespace Repository
         public int FindTotalBorrowedQuantityThisMonth();
         public int FindTotalReturnedQuantityThisMonth();
         public int FindTotalOverdueBook();
+
+        List<Book> FindAllWithDetails();
+        Book GetById(int bookId);
+        void UpdateBook(Book book);
+
+        Book FindById(int id);
     }
 }

@@ -6,7 +6,9 @@ namespace Service
     public class UserService
     {
         private readonly IUserRepository _userRepository;
-        public UserService (IUserRepository userRepository)
+        private User _currentUser; // Lưu thông tin người dùng hiện tại
+
+        public UserService(IUserRepository userRepository)
         {
             _userRepository = userRepository;
         }
@@ -30,10 +32,19 @@ namespace Service
         }
 
         public void DeleteUser(int id) => _userRepository.Delete(id);
+        public void SetCurrentUser(User user)
+        {
+            _currentUser = user;
+        }
 
-        public bool UpdateUser(User user) => _userRepository.Update(user);
 
         public int GetTotalCustomer() => _userRepository.FindTotalCustomer();
         
+        public User GetCurrentUser()
+        {
+            return _currentUser;
+        }
+
+        public bool UpdateUser(User user) => _userRepository.Update(user);
     }
 }

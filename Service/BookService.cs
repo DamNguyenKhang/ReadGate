@@ -46,5 +46,16 @@ namespace Service
         public List<Publisher> GetAllPublisher() => _publisherRepository.FindAll();
         public int GetTotalBorrowedQuantityThisMonth() => _bookRepository.FindTotalBorrowedQuantityThisMonth();
         public int GetTotalReturnedQuantityThisMonth() => _bookRepository.FindTotalReturnedQuantityThisMonth();
+
+        public List<Book> GetAllBookWithDetails()
+        {
+            // Giả định IBookRepository.FindAll() hỗ trợ eager loading (Include Category, Publisher)
+            // Nếu không, bạn cần sửa repository để Include Category và Publisher
+            var books = _bookRepository.FindAllWithDetails(); // Hàm giả định, cần implement trong repository
+            return books;
+        }
+
+        public Book GetBookById(int id) => _bookRepository.FindById(id);
+
     }
 }

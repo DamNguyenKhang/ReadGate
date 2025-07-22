@@ -15,13 +15,13 @@ public partial class Book
 
     public int? PublishYear { get; set; }
 
-    public int? CategoryId { get; set; }
-
     public string? ImageUrl { get; set; }
 
-    public int? PublisherId { get; set; }
-
     public string? Status { get; set; }
+
+    public int? CategoryId { get; set; }
+
+    public int? PublisherId { get; set; }
 
     public virtual ICollection<BorrowDetail> BorrowDetails { get; set; } = new List<BorrowDetail>();
 

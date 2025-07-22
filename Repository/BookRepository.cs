@@ -18,6 +18,14 @@ namespace Repository
         {
             _context = context;
         }
+
+        public List<Book> FindAllWithDetails()
+        {
+            return _context.Books
+                .Include(b => b.Category)
+                .Include(b => b.Publisher)
+                .ToList();
+        }
         public List<Book> FindAll() => base.FindAll();
         public List<Book> FindAll(Expression<Func<Book, bool>> predicate) => base.FindAll(predicate);
         public int FindTotalBook() => _context.Books.Sum(b => b.Quantity);
@@ -44,11 +52,27 @@ namespace Repository
                     .Sum(bd => (int?)bd.Quantity) ?? 0;
         }
 
-        //public int FindTotalOverdueQuantityThisMonth()
-        //{
-        //    var current = DateTime.Now;
-        //    return _context.BorrowDetails
-        //                    .Where(bd => bd.)
-        //}
+
+        
+    
+
+    public Book? GetById(int bookId)
+        {
+            return _context.Books
+                .Include(b => b.Category)
+                .Include(b => b.Publisher)
+                .FirstOrDefault(b => b.BookId == bookId);
+        }
+
+        public void UpdateBook(Book book)
+        {
+            _context.Books.Update(book);
+            _context.SaveChanges();
+        }
+
+        public Book FindById(int id)
+        {
+            return _context.Books.FirstOrDefault(b => b.BookId == id);
+        }
     }
 }

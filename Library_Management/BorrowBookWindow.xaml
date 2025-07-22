@@ -1,0 +1,355 @@
+﻿<Window x:Class="View.BorrowBookWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        mc:Ignorable="d" 
+        Title="Mượn sách" Height="600" Width="950"
+        WindowState="Maximized">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="200" />
+        </Grid.ColumnDefinitions>
+
+        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Title and User Greeting -->
+                <Grid Grid.Row="0" Margin="20,20,20,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               Text="Mượn sách" 
+                               FontSize="24" 
+                               FontWeight="Bold" 
+                               Foreground="#2C3E50"
+                               VerticalAlignment="Center"/>
+
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding CurrentUserName, StringFormat='Hello, {0}'}"
+                               FontSize="16" 
+                               FontWeight="SemiBold" 
+                               Foreground="#2C3E50"
+                               VerticalAlignment="Center"/>
+                </Grid>
+
+                <!-- Search Section -->
+                <Border Grid.Row="1" Style="{StaticResource Card}" Margin="20,0,20,10">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" 
+                                   Text="Tìm kiếm và lọc" 
+                                   FontSize="16" 
+                                   FontWeight="SemiBold" 
+                                   Margin="0,0,0,15" 
+                                   Foreground="#2C3E50"/>
+
+                        <!-- Search Bar -->
+                        <Grid Grid.Row="1" Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox Grid.Column="0" 
+                                     x:Name="txtSearch" 
+                                     Style="{StaticResource ModernTextBox}" 
+                                     Margin="0,0,10,0"
+                                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                     Tag="Tìm theo tiêu đề, tác giả, hoặc mã sách..."/>
+
+                            <Button Grid.Column="1" 
+                                    Content="🔍 Tìm kiếm" 
+                                    Style="{StaticResource ModernButton}" 
+                                    Margin="0,0,10,0" 
+                                    Click="Search_Click"/>
+
+                            <Button Grid.Column="2" 
+                                    Content="🔄 Đặt lại" 
+                                    Style="{StaticResource ModernButton}" 
+                                    Background="#95A5A6"
+                                    Click="ResetFilter_Click"/>
+                        </Grid>
+
+                        <!-- Filter Options -->
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="Danh mục:" FontWeight="Medium" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="cmbFilterCategory" 
+                                          Style="{StaticResource ModernComboBox}"
+                                          ItemsSource="{Binding Categories}"
+                                          SelectedValuePath="CategoryId"
+                                          SelectedValue="{Binding SelectedCategoryId}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding CategoryName}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Margin="5,0,5,0">
+                                <TextBlock Text="Nhà xuất bản:" FontWeight="Medium" Margin="0,0,0,5"/>
+                                <ComboBox x:Name="cmbFilterPublisher" 
+                                          Style="{StaticResource ModernComboBox}"
+                                          ItemsSource="{Binding Publishers}"
+                                          SelectedValuePath="PublisherId"
+                                          SelectedValue="{Binding SelectedPublisherId}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding PublisherName}"/>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" Margin="5,0,5,0">
+                                <TextBlock Text="Năm từ:" FontWeight="Medium" Margin="0,0,0,5"/>
+                                <TextBox x:Name="txtYearFrom" 
+                                         Style="{StaticResource ModernTextBox}"
+                                         Text="{Binding YearFrom, UpdateSourceTrigger=PropertyChanged}"
+                                         Tag="VD: 2000"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="3" Margin="10,0,0,0">
+                                <TextBlock Text="Năm đến:" FontWeight="Medium" Margin="0,0,0,5"/>
+                                <TextBox x:Name="txtYearTo" 
+                                         Style="{StaticResource ModernTextBox}"
+                                         Text="{Binding YearTo, UpdateSourceTrigger=PropertyChanged}"
+                                         Tag="VD: 2023"/>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- Books List -->
+                <Border Grid.Row="2" Style="{StaticResource Card}" Margin="20,0,20,10">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Books List Header -->
+                        <Grid Grid.Row="0" Margin="0,0,0,15">
+                            <TextBlock Text="Danh sách sách" 
+                                       FontSize="16" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#2C3E50"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <!-- DataGrid -->
+                        <DataGrid Grid.Row="1" 
+                                  x:Name="BookDataGrid" 
+                                  Style="{StaticResource ModernDataGrid}"
+                                  ItemsSource="{Binding Books}"
+                                  AutoGenerateColumns="False"
+                                  CanUserResizeColumns="True"
+                                  GridLinesVisibility="None"
+                                  HeadersVisibility="Column"
+                                  HorizontalScrollBarVisibility="Auto"
+                                  VerticalScrollBarVisibility="Auto">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Mã sách" 
+                                                    Binding="{Binding BookId}" 
+                                                    Width="Auto"/>
+                                <DataGridTextColumn Header="Tiêu đề" 
+                                                    Binding="{Binding Title}" 
+                                                    Width="Auto"
+                                                    MinWidth="200"/>
+                                <DataGridTextColumn Header="Tác giả" 
+                                                    Binding="{Binding Author, FallbackValue='Không rõ'}" 
+                                                    Width="Auto"/>
+                                <DataGridTextColumn Header="Danh mục" 
+                                                    Binding="{Binding Category.CategoryName, FallbackValue='Không rõ'}" 
+                                                    Width="Auto"/>
+                                <DataGridTextColumn Header="Nhà xuất bản" 
+                                                    Binding="{Binding Publisher.PublisherName, FallbackValue='Không rõ'}" 
+                                                    Width="Auto"/>
+                                <DataGridTextColumn Header="Năm" 
+                                                    Binding="{Binding PublishYear, FallbackValue='Không rõ'}" 
+                                                    Width="Auto"/>
+                                <DataGridTextColumn Header="Số lượng" 
+                                                    Binding="{Binding Quantity}" 
+                                                    Width="Auto"/>
+                                <DataGridTemplateColumn Header="Hành động" Width="Auto">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Content="Thêm vào giỏ" 
+                                                    Style="{StaticResource ModernButton}"
+                                                    Background="#0288D1"
+                                                    Foreground="White"
+                                                    Margin="2"
+                                                    Padding="5,2"
+                                                    FontSize="10"
+                                                    CommandParameter="{Binding}"
+                                                    Click="AddToCart_Click"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+
+                <!-- Cart Section -->
+                <Border Grid.Row="3" Style="{StaticResource Card}" Margin="20,0,20,20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Cart Header -->
+                        <Grid Grid.Row="0" Margin="0,0,0,15">
+                            <TextBlock Text="Giỏ sách mượn" 
+                                       FontSize="16" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#2C3E50"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <!-- Cart DataGrid -->
+                        <DataGrid Grid.Row="1" 
+                                  x:Name="CartDataGrid" 
+                                  Style="{StaticResource ModernDataGrid}"
+                                  ItemsSource="{Binding CartBooks}"
+                                  AutoGenerateColumns="False"
+                                  CanUserResizeColumns="True"
+                                  GridLinesVisibility="None"
+                                  HeadersVisibility="Column"
+                                  HorizontalScrollBarVisibility="Auto"
+                                  VerticalScrollBarVisibility="Auto"
+                                  Height="Auto">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Mã sách" 
+                                                    Binding="{Binding BookId}" 
+                                                    Width="Auto"/>
+                                <DataGridTextColumn Header="Tiêu đề" 
+                                                    Binding="{Binding Title}" 
+                                                    Width="Auto"
+                                                    MinWidth="200"/>
+                                <DataGridTextColumn Header="Tác giả" 
+                                                    Binding="{Binding Author, FallbackValue='Không rõ'}" 
+                                                    Width="Auto"/>
+                                <DataGridTemplateColumn Header="Hành động" Width="80">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Content="Xóa" 
+                                                    Style="{StaticResource ModernButton}"
+                                                    Background="#FF4444"
+                                                    Foreground="White"
+                                                    Margin="2"
+                                                    Padding="5,2"
+                                                    FontSize="10"
+                                                    CommandParameter="{Binding}"
+                                                    Click="RemoveFromCart_Click"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <!-- Buttons -->
+                        <Grid Grid.Row="2" Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="1" 
+                                    Content="Hủy" 
+                                    Style="{StaticResource ModernButton}" 
+                                    Background="#FF4444"
+                                    Foreground="White"
+                                    Margin="0,0,10,0"
+                                    Padding="10,5"
+                                    Click="Cancel_Click"/>
+                            <Button Grid.Column="2" 
+                                    Content="Xác nhận mượn" 
+                                    Style="{StaticResource ModernButton}" 
+                                    Background="#4CAF50"
+                                    Foreground="White"
+                                    Padding="10,5"
+                                    Click="ConfirmBorrow_Click"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Right Sidebar -->
+        <StackPanel Grid.Column="1" 
+                    Background="#F5F5F5" 
+                    Margin="10" 
+                    VerticalAlignment="Stretch">
+            <Button Content="Xem sách" 
+                    Margin="10" 
+                    Padding="10,5" 
+                    FontSize="14" 
+                    Style="{StaticResource ModernButton}"
+                    Background="#0288D1" 
+                    Foreground="White" 
+                    Click="ViewBooks_Click"/>
+            <Button Content="Mượn sách" 
+                    Margin="10" 
+                    Padding="10,5" 
+                    FontSize="14" 
+                    Style="{StaticResource ModernButton}"
+                    Background="#4CAF50" 
+                    Foreground="White" 
+                    Click="BorrowBook_Click"/>
+            <Button Content="Thông tin người dùng" 
+                    Margin="10" 
+                    Padding="10,5" 
+                    FontSize="14" 
+                    Style="{StaticResource ModernButton}"
+                    Background="#2196F3" 
+                    Foreground="White" 
+                    Click="ViewInfo_Click"/>
+            <Button Content="Đăng xuất" 
+                    Margin="10" 
+                    Padding="10,5" 
+                    VerticalAlignment="Bottom" 
+                    FontSize="14" 
+                    Style="{StaticResource ModernButton}"
+                    Background="#FF4444" 
+                    Foreground="White" 
+                    Click="Logout_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

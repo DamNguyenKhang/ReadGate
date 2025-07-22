@@ -1,7 +1,6 @@
 ﻿using System.Configuration;
 using System.Data;
 using System.Windows;
-using System.Windows.Xps.Serialization;
 using DataAccess;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -10,21 +9,20 @@ using Service;
 using View;
 using View.UserControls;
 
-
 namespace Library_Management
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
     public partial class App : Application
     {
         public IServiceProvider _serviceProvider;
+
         public App()
         {
             var service = new ServiceCollection();
-            service.AddDbContext<LibraryDbContext>(option => 
-            option.UseSqlServer("Data Source=DELLG15;Initial Catalog=LibraryManagement;Integrated Security=True;TrustServerCertificate=True").UseLazyLoadingProxies());
+            service.AddDbContext<LibraryDbContext>(option =>
+                option.UseSqlServer("Data Source=DELLG15;Initial Catalog=LibraryManagement;Integrated Security=True;TrustServerCertificate=True")
+                      .UseLazyLoadingProxies());
 
+            // Repositories
             service.AddScoped<IUserRepository, UserRepository>();
             service.AddScoped<IPublisherRepository, PublisherRepository>();
             service.AddScoped<IBookCategoryRepository, BookCategoryRepository>();
@@ -34,6 +32,16 @@ namespace Library_Management
             service.AddScoped<UserService>();
             service.AddScoped<BookService>();
             service.AddScoped<EmailService>();
+            service.AddScoped<IBorrowReceiptRepository, BorrowReceiptRepository>();
+            service.AddScoped<IBorrowDetailRepository, BorrowDetailRepository>();
+
+            // Services
+            service.AddScoped<AuthenticationService>();
+            service.AddScoped<UserService>();
+            service.AddScoped<BookService>();
+            service.AddScoped<IBorrowService, BorrowService>();
+
+            // Windows and UserControls
             service.AddTransient<Login>();
             service.AddTransient<Register>();
             service.AddTransient<AdminWindow>();
@@ -42,11 +50,13 @@ namespace Library_Management
             service.AddTransient<CustomerWindow>();
             service.AddTransient<ForgotPassword>();
             service.AddTransient<ReportsAndStatistics>();
+            service.AddTransient<BorrowBookWindow>();
+            service.AddTransient<EditProfile>();
 
             _serviceProvider = service.BuildServiceProvider();
+
             var login = _serviceProvider.GetRequiredService<Login>();
             login.Show();
         }
     }
-    
 }
