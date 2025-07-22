@@ -7,7 +7,6 @@
              d:DesignHeight="450" d:DesignWidth="800">
 
     <UserControl.Resources>
-        <!-- Copy các Style từ AdminWindow vào đây -->
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="../Styles.xaml"/>
@@ -32,18 +31,18 @@
                 </Grid.ColumnDefinitions>
 
                 <TextBlock Grid.Column="0"
-                          Text="Book Management" 
-                          FontSize="24" 
-                          FontWeight="Bold" 
-                          Foreground="#2C3E50"
-                          VerticalAlignment="Center"/>
+                           Text="Book Management" 
+                           FontSize="24" 
+                           FontWeight="Bold" 
+                           Foreground="#2C3E50"
+                           VerticalAlignment="Center"/>
 
                 <Button Grid.Column="1"
                         Content="➕ Add New Book" 
                         Style="{StaticResource SuccessButton}"
                         Height="40"
                         MinWidth="150"
-                        />
+                        Click="AddNewBook_Click"/>
             </Grid>
 
             <!-- Search Section -->
@@ -56,11 +55,11 @@
                     </Grid.RowDefinitions>
 
                     <TextBlock Grid.Row="0" 
-                                          Text="Search And Filter" 
-                                          FontSize="16" 
-                                          FontWeight="SemiBold" 
-                                          Margin="0,0,0,15" 
-                                          Foreground="#2C3E50"/>
+                               Text="Search And Filter" 
+                               FontSize="16" 
+                               FontWeight="SemiBold" 
+                               Margin="0,0,0,15" 
+                               Foreground="#2C3E50"/>
 
                     <!-- Search Bar -->
                     <Grid Grid.Row="1" Margin="0,0,0,15">
@@ -71,23 +70,23 @@
                         </Grid.ColumnDefinitions>
 
                         <TextBox Grid.Column="0" 
-                                            x:Name="txtSearch" 
-                                            Style="{StaticResource ModernTextBox}" 
-                                            Margin="0,0,10,0"
-                                            Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-                                            Tag="Search by title, author, or ID..."/>
+                                 x:Name="txtSearch" 
+                                 Style="{StaticResource ModernTextBox}" 
+                                 Margin="0,0,10,0"
+                                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                 Tag="Search by title, author, or ID..."/>
 
                         <Button Grid.Column="1" 
-                                            Content="🔍 Search" 
-                                            Style="{StaticResource ModernButton}" 
-                                            
-                                            Margin="0,0,10,0" Click="Search_Click"/>
+                                Content="🔍 Search" 
+                                Style="{StaticResource ModernButton}" 
+                                Margin="0,0,10,0" 
+                                Click="Search_Click"/>
 
                         <Button Grid.Column="2" 
-                                            Content="🔄 Reset" 
-                                            Style="{StaticResource ModernButton}" 
-                                            Background="#95A5A6"
-                                            Click="ResetFilter_Click"/>
+                                Content="🔄 Reset" 
+                                Style="{StaticResource ModernButton}" 
+                                Background="#95A5A6"
+                                Click="ResetFilter_Click"/>
                     </Grid>
 
                     <!-- Filter Options -->
@@ -97,16 +96,16 @@
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
                         <StackPanel Grid.Column="0" Margin="0,0,10,0">
                             <TextBlock Text="Category:" FontWeight="Medium" Margin="0,0,0,5"/>
                             <ComboBox x:Name="cmbFilterCategory" 
-                                                 Style="{StaticResource ModernComboBox}"
-                                                 ItemsSource="{Binding Categories}"
-                                                 SelectedValuePath="CategoryId"
-                                                 SelectedValue="{Binding SelectedCategoryId}"
-                                                 >
+                                      Style="{StaticResource ModernComboBox}"
+                                      ItemsSource="{Binding Categories}"
+                                      SelectedValuePath="CategoryId"
+                                      SelectedValue="{Binding SelectedCategoryId}">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding CategoryName}"/>
@@ -115,14 +114,14 @@
                             </ComboBox>
                         </StackPanel>
 
+
                         <StackPanel Grid.Column="1" Margin="5,0,5,0">
                             <TextBlock Text="Publisher:" FontWeight="Medium" Margin="0,0,0,5"/>
                             <ComboBox x:Name="cmbFilterPublisher" 
-                                                 Style="{StaticResource ModernComboBox}"
-                                                 ItemsSource="{Binding Publishers}"
-                                                 SelectedValuePath="PublisherId"
-                                                 SelectedValue="{Binding SelectedPublisherId}"
-                                                 >
+                                      Style="{StaticResource ModernComboBox}"
+                                      ItemsSource="{Binding Publishers}"
+                                      SelectedValuePath="PublisherId"
+                                      SelectedValue="{Binding SelectedPublisherId}">
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding PublisherName}"/>
@@ -134,17 +133,25 @@
                         <StackPanel Grid.Column="2" Margin="5,0,5,0">
                             <TextBlock Text="Year From:" FontWeight="Medium" Margin="0,0,0,5"/>
                             <TextBox x:Name="txtYearFrom" 
-                                                Style="{StaticResource ModernTextBox}"
-                                                Text="{Binding YearFrom, UpdateSourceTrigger=PropertyChanged}"
-                                                Tag="e.g. 2000"/>
+                                     Style="{StaticResource ModernTextBox}"
+                                     Text="{Binding YearFrom, UpdateSourceTrigger=PropertyChanged}"
+                                     Tag="e.g. 2000"/>
                         </StackPanel>
 
                         <StackPanel Grid.Column="3" Margin="10,0,0,0">
                             <TextBlock Text="Year To:" FontWeight="Medium" Margin="0,0,0,5"/>
                             <TextBox x:Name="txtYearTo" 
-                                                Style="{StaticResource ModernTextBox}"
-                                                Text="{Binding YearTo, UpdateSourceTrigger=PropertyChanged}"
-                                                Tag="e.g. 2023"/>
+                                     Style="{StaticResource ModernTextBox}"
+                                     Text="{Binding YearTo, UpdateSourceTrigger=PropertyChanged}"
+                                     Tag="e.g. 2023"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="4" Margin="5,0,5,0">
+                            <TextBlock Text="Status:" FontWeight="Medium" Margin="0,0,0,5" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="cmbFilterStatus" Style="{StaticResource ModernComboBox}">
+                                <ComboBoxItem Content="All" IsSelected="True"/>
+                                <ComboBoxItem Content="AVAILABLE"/>
+                                <ComboBoxItem Content="UNAVAILABLE"/>
+                            </ComboBox>
                         </StackPanel>
                     </Grid>
                 </Grid>
@@ -152,6 +159,7 @@
 
             <!-- Books List -->
             <Border Grid.Row="2" Style="{StaticResource Card}">
+
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -167,91 +175,214 @@
                         </Grid.ColumnDefinitions>
 
                         <TextBlock Grid.Column="0"
-                                              Text="Books List" 
-                                              FontSize="16" 
-                                              FontWeight="SemiBold" 
-                                              Foreground="#2C3E50"
-                                              VerticalAlignment="Center"/>
+                                   Text="Books List" 
+                                   FontSize="16" 
+                                   FontWeight="SemiBold" 
+                                   Foreground="#2C3E50"
+                                   VerticalAlignment="Center"/>
 
                         <TextBlock Grid.Column="1"
-                                              Text="{Binding TotalBooksCount, StringFormat='Total: {0} books'}"
-                                              FontSize="12" 
-                                              Foreground="#7F8C8D"
-                                              VerticalAlignment="Center"/>
+                                   Text="{Binding TotalBooksCount, StringFormat='Total: {0} books'}"
+                                   FontSize="12" 
+                                   Foreground="#7F8C8D"
+                                   VerticalAlignment="Center"/>
                     </Grid>
 
                     <!-- DataGrid -->
                     <DataGrid Grid.Row="1" 
-                                         x:Name="dgBooks" 
-                                         Style="{StaticResource ModernDataGrid}"
-                                         ItemsSource="{Binding Books}"
-                                         SelectedItem="{Binding SelectedBook}"
-                                         AutoGenerateColumns="False"
-                                         CanUserResizeColumns="True"
-                                         GridLinesVisibility="None"
-                                         HeadersVisibility="Column"
-                                         HorizontalScrollBarVisibility="Auto"
-                                         VerticalScrollBarVisibility="Auto">
+                              x:Name="dgBooks" 
+                              Style="{StaticResource ModernDataGrid}"
+                              ItemsSource="{Binding Books}"
+                              SelectedItem="{Binding SelectedBook}"
+                              AutoGenerateColumns="False"
+                              CanUserResizeColumns="True"
+                              GridLinesVisibility="None"
+                              HeadersVisibility="Column"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalAlignment="Stretch"
+                              VerticalAlignment="Stretch"
+                              RowHeaderWidth="0">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" 
-                                                          Binding="{Binding BookId}" 
-                                                          Width="50"/>
-                            <DataGridTextColumn Header="Title" 
-                                                          Binding="{Binding Title}" 
-                                                          Width="*"
-                                                          MinWidth="200"/>
-                            <DataGridTextColumn Header="Author" 
-                                                          Binding="{Binding Author}" 
-                                                          Width="150"/>
-                            <DataGridTextColumn Header="Category" 
-                                                          Binding="{Binding Category.CategoryName}" 
-                                                          Width="100"/>
-                            <DataGridTextColumn Header="Publisher" 
-                                                          Binding="{Binding Publisher.PublisherName}" 
-                                                          Width="120"/>
-                            <DataGridTextColumn Header="Year" 
-                                                          Binding="{Binding PublishYear}" 
-                                                          Width="60"/>
-                            <DataGridTextColumn Header="Quantity" 
-                                                          Binding="{Binding Quantity}" 
-                                                          Width="70"/>
-                            <DataGridTemplateColumn Header="Status" Width="80">
+                            <DataGridTemplateColumn Header="Image" Width="80" MinWidth="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Click="Image_Click" Padding="0" BorderThickness="0" Background="Transparent">
+                                            <Image Source="{Binding ImageUrl}" 
+                       Width="60" 
+                       Height="60"
+                       Stretch="UniformToFill"
+                       />
+                                        </Button>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="ID" Width="Auto" MinWidth="50">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding BookId}" 
+                       VerticalAlignment="Center" 
+                       Padding="2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="Title" Width="*" MinWidth="200">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Title}" 
+                       VerticalAlignment="Center" 
+                       TextWrapping="Wrap" 
+                       Padding="2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="Author" Width="Auto" MinWidth="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Author}" 
+                       VerticalAlignment="Center" 
+                       TextWrapping="Wrap" 
+                       Padding="2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="Category" Width="Auto" MinWidth="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Category.CategoryName}" 
+                       VerticalAlignment="Center" 
+                       TextWrapping="Wrap" 
+                       Padding="2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="Publisher" Width="Auto" MinWidth="120">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Publisher.PublisherName}" 
+                       VerticalAlignment="Center" 
+                       TextWrapping="Wrap" 
+                       Padding="2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="Year" Width="Auto" MinWidth="60">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding PublishYear}" 
+                       VerticalAlignment="Center" 
+                       Padding="2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="Quantity" Width="Auto" MinWidth="70">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Quantity}" 
+                       VerticalAlignment="Center" 
+                       Padding="2"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Status" 
+                        Width="Auto"
+                        MinWidth="100">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Border CornerRadius="10" 
-                                                            Padding="6,2">
+                    Padding="3,0" 
+                    MinWidth="80" 
+                    MaxWidth="100" 
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
                                             <TextBlock Text="{Binding Status}" 
-                                                                  FontSize="10" 
-                                                                  FontWeight="Bold"
-                                                                  HorizontalAlignment="Center"/>
+                           FontSize="12" 
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Status}" Value="AVAILABLE">
+                                                            <Setter Property="Background" Value="#27AE60"/>
+                                                            <Setter Property="TextBlock.Foreground" Value="White"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Status}" Value="UNAVAILABLE">
+                                                            <Setter Property="Background" Value="#E74C3C"/>
+                                                            <Setter Property="TextBlock.Foreground" Value="White"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
                                         </Border>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTemplateColumn Header="Actions" Width="110">
+                            <DataGridTemplateColumn Header="Actions" 
+                                                   Width="Auto"
+                                                   MinWidth="110">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal" 
-                                                               HorizontalAlignment="Center"
-                                                               Margin="2">
+                                                    HorizontalAlignment="Center"
+                                                    Margin="2">
                                             <Button Content="✏️" 
-                                                                Style="{StaticResource ActionButton}"
-                                                                Margin="1"
-                                                                Width="25"
-                                                                Height="25"
-                                                                CommandParameter="{Binding}"/>
-                                            <Button Content="🗑️" 
-                                                                Style="{StaticResource DeleteActionButton}"
-                                                                Margin="1"
-                                                                Width="25"
-                                                                Height="25"
-                                                                CommandParameter="{Binding}"/>
-                                            <Button Content="👁️" 
-                                                                Style="{StaticResource ViewActionButton}"
-                                                                Margin="1"
-                                                                Width="25"
-                                                                Height="25"
-                                                                CommandParameter="{Binding}"/>
+                                                    Margin="1"
+                                                    Width="25"
+                                                    Height="25"
+                                                    CommandParameter="{Binding}"
+                                                    Click="EditBook_Click">
+                                                <Button.Style>
+                                                    <Style TargetType="Button" BasedOn="{StaticResource ActionButton}">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+                                            <Button x:Name="btnDelete" 
+                                                    Content="🗑️" 
+                                                    Margin="1"
+                                                    Width="25"
+                                                    Height="25"
+                                                    CommandParameter="{Binding}"
+                                                    Click="DeleteBook_Click">
+                                                <Button.Style>
+                                                    <Style TargetType="Button" BasedOn="{StaticResource DeleteActionButton}">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Status}" Value="AVAILABLE">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+                                            <Button x:Name="btnRestore" 
+                                                    Content="🔄" 
+                                                    Margin="1"
+                                                    Width="25"
+                                                    Height="25"
+                                                    CommandParameter="{Binding}"
+                                                    Click="RestoreBook_Click">
+                                                <Button.Style>
+                                                    <Style TargetType="Button" BasedOn="{StaticResource ActionButton}">
+                                                        <Setter Property="Background" Value="#27AE60"/>
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Status}" Value="UNAVAILABLE">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+
                                         </StackPanel>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
@@ -260,6 +391,8 @@
                     </DataGrid>
 
                     <!-- Pagination -->
+                    <!-- Thay thế phần Pagination trong Grid.Row="2" -->
+                    <!-- Pagination -->
                     <Grid Grid.Row="2" Margin="0,15,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -267,30 +400,283 @@
                         </Grid.ColumnDefinitions>
 
                         <TextBlock Grid.Column="0"
-                                              Text="{Binding PaginationInfo}"
-                                              FontSize="12" 
-                                              Foreground="#7F8C8D"
-                                              VerticalAlignment="Center"/>
+               Text="{Binding TotalBooksCount, StringFormat='Total: {0} books'}"
+               FontSize="12" 
+               Foreground="#7F8C8D"
+               VerticalAlignment="Center"/>
 
                         <StackPanel Grid.Column="1" 
-                                               Orientation="Horizontal">
-                            <Button Content="◀ Previous" 
-                                                Style="{StaticResource ModernButton}" 
-                                                Background="#95A5A6"
-                                                IsEnabled="{Binding CanGoPreviousPage}"/>
-                            <TextBlock Text="{Binding CurrentPageInfo}" 
-                                                  FontSize="12" 
-                                                  Foreground="#2C3E50"
-                                                  VerticalAlignment="Center"
-                                                  Margin="10,0"/>
-                            <Button Content="Next ▶" 
-                                                Style="{StaticResource ModernButton}" 
-                                                Background="#95A5A6"
-                                                IsEnabled="{Binding CanGoNextPage}"/>
+                Orientation="Horizontal">
+                            <Button x:Name="PreviousPageButton" 
+                Content="◀ Previous" 
+                Style="{StaticResource ModernButton}" 
+                Background="#95A5A6"
+                IsEnabled="{Binding CanGoPreviousPage}"
+                Click="PreviousPage_Click"/>
+                            <TextBlock x:Name="PageTextBlock" 
+                   Text="{Binding CurrentPageInfo}" 
+                   FontSize="12" 
+                   Foreground="#2C3E50"
+                   VerticalAlignment="Center"
+                   Margin="10,0"/>
+                            <Button x:Name="NextPageButton" 
+                Content="Next ▶" 
+                Style="{StaticResource ModernButton}" 
+                Background="#95A5A6"
+                IsEnabled="{Binding CanGoNextPage}"
+                Click="NextPage_Click"/>
                         </StackPanel>
                     </Grid>
                 </Grid>
             </Border>
+
+
+            <!-- Popup để thêm sách mới -->
+            <!-- Popup để thêm sách mới -->
+            <!-- Popup để thêm sách mới -->
+            <!-- Popup để thêm sách mới -->
+            <Popup x:Name="AddBookPopup" 
+       Placement="Center"
+       PlacementTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+       AllowsTransparency="True" 
+       PopupAnimation="Fade">
+                <Border Background="White" 
+            CornerRadius="8" 
+            Padding="20" 
+            Width="400" 
+            Style="{StaticResource Card}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <!-- Title -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Book Title -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Author -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Quantity -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Publish Year -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Category -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Publisher -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Image URL -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Status -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Buttons -->
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" 
+                       Text="Add New Book" 
+                       FontSize="18" 
+                       FontWeight="Bold" 
+                       Foreground="#2C3E50"
+                       Margin="0,0,0,15"/>
+
+                        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+                            <TextBlock Text="Title:" FontWeight="Medium" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtNewBookTitle" 
+                         Style="{StaticResource ModernTextBox}" 
+                         Tag="Enter book title..."/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Margin="0,0,0,10">
+                            <TextBlock Text="Author:" FontWeight="Medium" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtNewBookAuthor" 
+                         Style="{StaticResource ModernTextBox}" 
+                         Tag="Enter author..."/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="3" Margin="0,0,0,10">
+                            <TextBlock Text="Quantity:" FontWeight="Medium" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtNewBookQuantity" 
+                         Style="{StaticResource ModernTextBox}" 
+                         Tag="Enter quantity..."/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="4" Margin="0,0,0,10">
+                            <TextBlock Text="Publish Year:" FontWeight="Medium" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtNewBookPublishYear" 
+                         Style="{StaticResource ModernTextBox}" 
+                         Tag="Enter publish year..."/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="5" Margin="0,0,0,10">
+                            <TextBlock Text="Category:" FontWeight="Medium" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="cmbNewBookCategory" 
+                          Style="{StaticResource ModernComboBox}" 
+                          ItemsSource="{Binding Categories}"
+                          SelectedValuePath="CategoryId"
+                          DisplayMemberPath="CategoryName"
+                          Tag="Select category..."/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="6" Margin="0,0,0,10">
+                            <TextBlock Text="Publisher:" FontWeight="Medium" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="cmbNewBookPublisher" 
+                          Style="{StaticResource ModernComboBox}" 
+                          ItemsSource="{Binding Publishers}"
+                          SelectedValuePath="PublisherId"
+                          DisplayMemberPath="PublisherName"
+                          Tag="Select publisher..."/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="7" Margin="0,0,0,10">
+                            <TextBlock Text="Image URL:" FontWeight="Medium" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtNewBookImageUrl" 
+                         Style="{StaticResource ModernTextBox}" 
+                         Tag="Enter image URL (optional)..."/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="8" Margin="0,0,0,15">
+                            <TextBlock Text="Status:" FontWeight="Medium" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="cmbNewBookStatus" 
+                          Style="{StaticResource ModernComboBox}">
+                                <ComboBoxItem Content="AVAILABLE" IsSelected="True"/>
+                                <ComboBoxItem Content="UNAVAILABLE"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="9" 
+                        Orientation="Horizontal" 
+                        HorizontalAlignment="Right">
+                            <Button Content="Cancel" 
+                        Style="{StaticResource ModernButton}" 
+                        Background="#E74C3C" 
+                        Margin="0,0,10,0" 
+                        Click="CancelAddBook_Click"/>
+                            <Button Content="Add" 
+                        Style="{StaticResource SuccessButton}" 
+                        Click="SaveNewBook_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Popup>
+
+            <!-- Edit Book Popup -->
+            <Popup x:Name="EditBookPopup" 
+       Placement="Center"
+       PlacementTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+       AllowsTransparency="True" 
+       PopupAnimation="Fade">
+                <Border Background="White" 
+            CornerRadius="8" 
+            Padding="20" 
+            Width="400" 
+            Style="{StaticResource Card}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <!-- Title -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Book Title -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Author -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Quantity -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Publish Year -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Category -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Publisher -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Image URL -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Status -->
+                            <RowDefinition Height="Auto"/>
+                            <!-- Buttons -->
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" 
+                       Text="Edit Book" 
+                       FontSize="18" 
+                       FontWeight="Bold" 
+                       Foreground="#2C3E50"
+                       Margin="0,0,0,15"/>
+
+                        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+                            <TextBlock Text="Title:" FontWeight="Medium" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtEditBookTitle" 
+                         Style="{StaticResource ModernTextBox}" 
+                         Tag="Enter book title..."/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Margin="0,0,0,10">
+                            <TextBlock Text="Author:" FontWeight="Medium" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtEditBookAuthor" 
+                         Style="{StaticResource ModernTextBox}" 
+                         Tag="Enter author..."/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="3" Margin="0,0,0,10">
+                            <TextBlock Text="Quantity:" FontWeight="Medium" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtEditBookQuantity" 
+                         Style="{StaticResource ModernTextBox}" 
+                         Tag="Enter quantity..."/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="4" Margin="0,0,0,10">
+                            <TextBlock Text="Publish Year:" FontWeight="Medium" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtEditBookPublishYear" 
+                         Style="{StaticResource ModernTextBox}" 
+                         Tag="Enter publish year..."/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="5" Margin="0,0,0,10">
+                            <TextBlock Text="Category:" FontWeight="Medium" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="cmbEditBookCategory" 
+                          Style="{StaticResource ModernComboBox}" 
+                          ItemsSource="{Binding Categories}"
+                          SelectedValuePath="CategoryId"
+                          DisplayMemberPath="CategoryName"
+                          Tag="Select category..."/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="6" Margin="0,0,0,10">
+                            <TextBlock Text="Publisher:" FontWeight="Medium" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="cmbEditBookPublisher" 
+                          Style="{StaticResource ModernComboBox}" 
+                          ItemsSource="{Binding Publishers}"
+                          SelectedValuePath="PublisherId"
+                          DisplayMemberPath="PublisherName"
+                          Tag="Select publisher..."/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="7" Margin="0,0,0,10">
+                            <TextBlock Text="Image URL:" FontWeight="Medium" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtEditBookImageUrl" 
+                         Style="{StaticResource ModernTextBox}" 
+                         Tag="Enter image URL (optional)..."/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="8" Margin="0,0,0,15">
+                            <TextBlock Text="Status:" FontWeight="Medium" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="cmbEditBookStatus" 
+                          Style="{StaticResource ModernComboBox}">
+                                <ComboBoxItem Content="AVAILABLE"/>
+                                <ComboBoxItem Content="UNAVAILABLE"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="9" 
+                        Orientation="Horizontal" 
+                        HorizontalAlignment="Right">
+                            <Button Content="Cancel" 
+                        Style="{StaticResource ModernButton}" 
+                        Background="#E74C3C" 
+                        Margin="0,0,10,0" 
+                        Click="CancelEditBook_Click"/>
+                            <Button Content="Save" 
+                        Style="{StaticResource SuccessButton}" 
+                        Click="SaveEditBook_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Popup>
         </Grid>
     </ScrollViewer>
 </UserControl>

@@ -64,15 +64,42 @@ namespace Repository
                 .FirstOrDefault(b => b.BookId == bookId);
         }
 
-        public void UpdateBook(Book book)
-        {
-            _context.Books.Update(book);
-            _context.SaveChanges();
-        }
 
         public Book FindById(int id)
         {
             return _context.Books.FirstOrDefault(b => b.BookId == id);
+        }
+
+        public bool SoftDelete(int bookId)
+        {
+            var book = _context.Books.Find(bookId);
+            if (book == null) return false;
+            book.Status = "UNAVAILABLE";
+            _context.SaveChanges();
+            return true;
+        }
+        public bool Restore(int bookId)
+        {
+            var book = _context.Books.Find(bookId);
+            if (book == null) return false;
+            book.Status = "AVAILABLE";
+            _context.SaveChanges();
+            return true;
+
+        }
+
+        public bool AddBook(Book book)
+        {
+
+            return base.Add(book);
+        }
+        public bool UpdateBook(Book book)
+        {
+            return base.Update(book);
+        }
+        public bool IsBookTitleUnique(string title)
+        {
+            return !_context.Books.Any(b => b.Title.ToLower() == title.ToLower());
         }
     }
 }

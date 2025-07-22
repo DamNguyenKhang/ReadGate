@@ -20,8 +20,12 @@ namespace Repository
 
         List<Book> FindAllWithDetails();
         Book GetById(int bookId);
-        void UpdateBook(Book book);
 
         Book FindById(int id);
+        bool SoftDelete(int bookId);
+        bool Restore(int bookId);
+        bool AddBook(Book book);
+        bool UpdateBook(Book book);
+        bool IsBookTitleUnique(string title);
     }
 }

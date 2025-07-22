@@ -111,6 +111,16 @@
         <Setter Property="BorderBrush" Value="#E0E0E0"/>
         <Setter Property="Background" Value="White"/>
         <Setter Property="FontSize" Value="12"/>
+
+        <!-- Tắt viền đỏ khi có Validation Error -->
+        <Setter Property="Validation.ErrorTemplate">
+            <Setter.Value>
+                <ControlTemplate>
+                    <AdornedElementPlaceholder/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TextBox">
@@ -120,16 +130,17 @@
                         Background="{TemplateBinding Background}"
                         CornerRadius="4">
                         <ScrollViewer x:Name="PART_ContentHost" 
-                                Focusable="false" 
-                                HorizontalScrollBarVisibility="Hidden" 
-                                VerticalScrollBarVisibility="Hidden"
-                                Margin="{TemplateBinding Padding}"/>
+                                  Focusable="false" 
+                                  HorizontalScrollBarVisibility="Hidden" 
+                                  VerticalScrollBarVisibility="Hidden"
+                                  Margin="{TemplateBinding Padding}"/>
                     </Border>
+
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="true">
+                        <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="BorderBrush" TargetName="border" Value="#4A90E2"/>
                         </Trigger>
-                        <Trigger Property="IsFocused" Value="true">
+                        <Trigger Property="IsFocused" Value="True">
                             <Setter Property="BorderBrush" TargetName="border" Value="#4A90E2"/>
                             <Setter Property="BorderThickness" TargetName="border" Value="2"/>
                         </Trigger>
@@ -139,6 +150,7 @@
         </Setter>
     </Style>
 
+
     <!-- Modern ComboBox Style -->
     <Style x:Key="ModernComboBox" TargetType="ComboBox">
         <Setter Property="Height" Value="32"/>
@@ -147,7 +159,19 @@
         <Setter Property="BorderBrush" Value="#E0E0E0"/>
         <Setter Property="Background" Value="White"/>
         <Setter Property="FontSize" Value="12"/>
+
+        <!-- Thêm dòng này để tắt viền đỏ -->
+        <Setter Property="Validation.ErrorTemplate">
+            <Setter.Value>
+                <ControlTemplate>
+                    <AdornedElementPlaceholder/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+
     </Style>
+
 
     <!-- Card Style -->
     <Style x:Key="Card" TargetType="Border">
