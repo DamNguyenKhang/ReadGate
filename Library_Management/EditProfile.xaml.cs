@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using System.Windows.Data;
 using System.Globalization;
 using System.Collections.Generic;
+using BCrypt.Net; // Thêm thư viện BCrypt
 
 namespace View
 {
@@ -88,7 +89,7 @@ namespace View
                 currentUser.Email = txtEmail.Text;
                 if (!string.IsNullOrEmpty(txtPassword.Password))
                 {
-                    currentUser.PasswordHash = HashPassword(txtPassword.Password);
+                    currentUser.PasswordHash = HashPassword(txtPassword.Password); // Hash mật khẩu mới
                 }
 
                 _userService.UpdateUser(currentUser);
@@ -120,7 +121,7 @@ namespace View
 
         private string HashPassword(string password)
         {
-            return password; // Placeholder; replace with actual hashing
+            return BCrypt.Net.BCrypt.HashPassword(password); // Sử dụng BCrypt để hash mật khẩu
         }
 
         private void ViewBooks_Click(object sender, RoutedEventArgs e)
@@ -192,6 +193,7 @@ namespace View
             try
             {
                 _userService.SetCurrentUser(null);
+
                 NavigateToLogin();
             }
             catch (Exception ex)
@@ -208,6 +210,7 @@ namespace View
         }
     }
 
+    // Giữ nguyên các converter
     public class BorrowDetailsToTitleConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)

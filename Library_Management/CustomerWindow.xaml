@@ -185,27 +185,27 @@
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Mã sách" 
                                                     Binding="{Binding BookId}" 
-                                                    Width="50"/>
+                                                    Width="Auto"/>
                                 <DataGridTextColumn Header="Tiêu đề" 
                                                     Binding="{Binding Title}" 
-                                                    Width="*"
+                                                    Width="Auto"
                                                     MinWidth="200"/>
                                 <DataGridTextColumn Header="Tác giả" 
                                                     Binding="{Binding Author, FallbackValue='Không rõ'}" 
-                                                    Width="150"/>
+                                                    Width="Auto"/>
                                 <DataGridTextColumn Header="Danh mục" 
                                                     Binding="{Binding Category.CategoryName, FallbackValue='Không rõ'}" 
-                                                    Width="100"/>
+                                                    Width="Auto"/>
                                 <DataGridTextColumn Header="Nhà xuất bản" 
                                                     Binding="{Binding Publisher.PublisherName, FallbackValue='Không rõ'}" 
-                                                    Width="120"/>
+                                                    Width="Auto"/>
                                 <DataGridTextColumn Header="Năm" 
                                                     Binding="{Binding PublishYear, FallbackValue='Không rõ'}" 
-                                                    Width="60"/>
+                                                    Width="Auto"/>
                                 <DataGridTextColumn Header="Số lượng" 
                                                     Binding="{Binding Quantity}" 
-                                                    Width="70"/>
-                                <DataGridTemplateColumn Header="Trạng thái" Width="80">
+                                                    Width="Auto"/>
+                                <DataGridTemplateColumn Header="Trạng thái" Width="Auto">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <Border CornerRadius="10" 

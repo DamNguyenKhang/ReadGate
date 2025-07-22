@@ -170,23 +170,23 @@
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="Mã phiếu mượn"
                                                         Binding="{Binding BorrowReceiptId}"
-                                                        Width="100"/>
+                                                        Width="Auto"/>
                                     <DataGridTextColumn Header="Tiêu đề sách"
                                                         Binding="{Binding BorrowDetails[0].Book.Title, FallbackValue='Không rõ'}"
                                                         Width="*"
                                                         MinWidth="200"/>
                                     <DataGridTextColumn Header="Ngày mượn"
                                                         Binding="{Binding BorrowDate, StringFormat='dd/MM/yyyy'}"
-                                                        Width="100"/>
+                                                        Width="Auto"/>
                                     <DataGridTextColumn Header="Ngày trả"
                                                         Binding="{Binding DueDate, StringFormat='dd/MM/yyyy'}"
-                                                        Width="100"/>
+                                                        Width="Auto"/>
                                     <DataGridTextColumn Header="Trạng thái"
                                                         Binding="{Binding BorrowDetails[0].Status, FallbackValue='Không rõ'}"
-                                                        Width="100"/>
+                                                        Width="Auto"/>
                                     <DataGridTextColumn Header="Số lượng"
                                                         Binding="{Binding BorrowDetails[0].Quantity}"
-                                                        Width="80"/>
+                                                        Width="Auto"/>
                                 </DataGrid.Columns>
                             </DataGrid>
                         </Grid>
